@@ -265,6 +265,21 @@ def test_trial_accounts_can_explore_only_selected_read_views():
     assert "reports_issue_create" not in allowed
 
 
+def test_trial_accounts_may_submit_to_the_newsletter_but_not_decide():
+    by = catalog.by_name()
+    for name in ("newsletter_list", "newsletter_article", "newsletter_verify",
+                 "newsletter_submit", "newsletter_edit", "newsletter_withdraw"):
+        assert catalog.allowed(by[name], ["view_site"], True, trial=True), name
+    for name in ("newsletter_submit", "newsletter_edit", "newsletter_withdraw"):
+        assert not catalog.allowed(by[name], ["view_site"], False, trial=True), "an account is still required: " + name
+        assert not catalog.allowed(by[name], ["view_site"], True, kiosk=True), name
+        assert not catalog.allowed(by[name], ["view_site"], False, guest=True), name
+    assert not catalog.allowed(by["newsletter_decide"], ["view_site"], True, trial=True)
+    allowed = {row["name"] for row in catalog.index(["view_site"], True, trial=True)["endpoints"] if row["allowed"]}
+    assert {"newsletter_submit", "newsletter_edit", "newsletter_withdraw"} <= allowed
+    assert "newsletter_decide" not in allowed
+
+
 def test_guest_reachable_entries_and_credentials():
     guest = {e["name"] for e in ENDPOINTS if e["guest"]}
     assert {"play_state", "play_action", "play_new", "identity_signup", "control_route", "control_lifecycle", "play_radio"} <= guest

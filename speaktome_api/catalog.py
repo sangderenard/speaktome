@@ -1552,7 +1552,10 @@ def allowed(endpoint, capabilities, signed_in, kiosk=False, guest=False, trial=F
         return False
     trial_existing = ("guest_tasks", "guest_status", "guest_test_submit", "guest_post_submit",
                       "palette_state", "palette_rank", "palette_feedback", "palette_select", "palette_round", "palette_clear",
-                      "scratch_files", "scratch_file", "scratch_change")
+                      "scratch_files", "scratch_file", "scratch_change",
+                      # The owner's rule: a look (preview) account may submit to the newsletter. Below operator
+                      # every article waits for review, so this is submission, never publication (not decide).
+                      "newsletter_submit", "newsletter_edit", "newsletter_withdraw")
     if trial:
         trial_read = (endpoint.get("name") in TRIAL_READ_ENDPOINTS and endpoint["method"] == "GET"
                       and not endpoint["changes"])

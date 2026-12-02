@@ -227,6 +227,12 @@ def test_trial_index_explains_read_only_write_refusal():
     assert not error
     foyer_rows = {row["tool"]: row for row in foyer["groups"]["foyer"]["endpoints"]}
     assert foyer_rows["foyer_status"]["not_a_tool"] == "not available to this preview account"
+    newsletter, error, _ = call(server, "api_index", group="newsletter")
+    assert not error
+    newsletter_rows = {row["tool"]: row for row in newsletter["groups"]["newsletter"]["endpoints"]}
+    assert "not_a_tool" not in newsletter_rows["newsletter_submit"]
+    assert newsletter_rows["newsletter_decide"]["not_a_tool"] == "read-only preview accounts cannot use this write endpoint"
+    assert "newsletter_submit" in names(server) and "newsletter_decide" not in names(server)
 
 
 def test_without_the_service_index_the_packaged_catalog_is_used():
