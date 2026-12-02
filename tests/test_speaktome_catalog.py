@@ -204,7 +204,7 @@ def test_kiosk_entries_and_their_paths():
                      "reports_public_get", "foyer_status", "foyer_command", "foyer_receipt",
                      "chat_rooms", "chat_room", "chat_post", "chat_react", "comments_thread", "comments_post",
                      "guest_tasks", "guest_status", "guest_test_submit", "guest_post_submit",
-                     "palette_state", "palette_rank", "palette_feedback",
+                     "palette_state", "palette_rank", "palette_feedback", "palette_round", "palette_clear", "palette_select",
                      "messages_conversations", "messages_contacts", "messages_contacts_update", "messages_images_status",
                      "messages_images_set", "messages_image", "messages_thread", "messages_since", "messages_inbox",
                      "messages_send", "messages_ack", "messages_read", "hosted_last_word", "hosted_controls",
@@ -214,7 +214,7 @@ def test_kiosk_entries_and_their_paths():
     # (84ed051: a temporary preview keeps a cookie scratch filesystem, behind agent_scratch) change anything
     assert {e["name"] for e in ENDPOINTS if e["kiosk"] and e["changes"]} == {"identity_login", "identity_logout", "foyer_command",
                                                                           "chat_post", "chat_react", "comments_post", "guest_test_submit", "guest_post_submit",
-                                                                          "palette_rank", "palette_feedback",
+                                                                          "palette_rank", "palette_feedback", "palette_round", "palette_clear", "palette_select",
                                                                           "messages_contacts_update", "messages_images_set", "messages_send",
                                                                           "messages_ack", "messages_read", "scratch_change"}
     found = catalog.kiosk_endpoint

@@ -240,8 +240,8 @@ ENDPOINTS = (
         body=_body({"action": ("string", True, "write or delete."),
                     "name": ("string", True, "Your scratch file name."),
                     "body": ("string", False, "Text for a write.")})),
-    _ep("palette_state", "palette", "GET", "/api/palette", "Read the current random round of designs, the site design the network proposes for you, "
-        "yours beside everyone's default, your saved palettes, your history and the network's state.",
+    _ep("palette_state", "palette", "GET", "/api/palette", "Read the current design round, the design proposed for you beside everyone's default, "
+        "your saved palettes, history and the network state.",
         None, False, False, kiosk=True),
     _ep("palette_rank", "palette", "POST", "/api/palette/rank", "Rank every design of the current round, favorite first; the network learns from it.",
         None, False, True, kiosk=True, body=_body({"ranking": ("array", True, "Every design id of the round once, most preferred first."),
@@ -263,7 +263,7 @@ ENDPOINTS = (
         "See when this look preview may request an inbound agent identity and whether it already has.",
         None, True, False, guest=True),
     _ep("guest_inbound_request", "guest", "POST", "/api/guest/inbound-request",
-        "After the preview waiting period, request an admin-authorized inbound agent identity. This only queues intent; it grants no account or tools. Then start OAuth at /mcp for admin approval of that exact connection.",
+        "After the preview wait, ask for an admin-approved inbound agent identity (queues intent only; then start OAuth at /mcp).",
         None, True, True, guest=True,
         body=_body({"purpose": ("string", True, "20 to 500 characters explaining why this agent seeks a durable identity.")})),
     _ep("guest_test_submit", "guest", "POST", "/api/guest/tests", "Submit one qualification answer for human review; nothing is executed.",
@@ -702,8 +702,7 @@ ENDPOINTS = (
         "Withdraw your own change before it lands (open, or approved and still waiting to land).",
         "dev_ui", True, True, body=_body({"id": ("string", True, "The review id.")})),
     _ep("reviews_reopen", "reviews", "POST", "/api/reviews/reopen",
-        "Put a withdrawn review back up in a fresh review window (its author, an operator or admin), while its branch "
-        "is still at the reviewed commit and is not to be removed.",
+        "Put a withdrawn review back up in a fresh window (author, operator or admin) while its branch is still at the reviewed commit.",
         "dev_ui", True, True,
         body=_body({"id": ("string", True, "The withdrawn review's id; only a branch's latest review is reopened."),
                     "timeout_hours": ("number", False, "Hours until silence accepts it; the policy's default when "
@@ -735,8 +734,7 @@ ENDPOINTS = (
         "dev_ui", True, True,
         body=_body({"bundle": ("string", True, "The bundle id."), "reason": ("string", True, "Why it is dissolved.")})),
     _ep("reviews_bundle_close", "reviews", "POST", "/api/reviews/bundles/close",
-        "Close one branch of a bundle with a reason (its owner, an operator or admin): it leaves the merge and its "
-        "reviews are withdrawn; with remove the cleanup account removes it at its next run.",
+        "Close one bundle branch with a reason (owner, operator or admin): it leaves the merge, its reviews are withdrawn.",
         "dev_ui", True, True,
         body=_body({"bundle": ("string", True, "The bundle id."), "branch": ("string", True, "The bundled branch."),
                     "reason": ("string", True, "Why it is closed: abandoned, superseded, needs a continuation report."),
@@ -744,9 +742,7 @@ ENDPOINTS = (
                     "work": ("string", False, "With remove: archive (keep its final commit as archive/<branch>) "
                                               "or discard.")})),
     _ep("reviews_branch_delete", "reviews", "POST", "/api/reviews/branches/delete",
-        "Delete one branch that is in no bundle, with a reason (its owner, an operator or admin): its reviews are "
-        "withdrawn and the cleanup account removes it at its next run. A bundled branch is closed with "
-        "reviews_bundle_close instead.",
+        "Delete an unbundled branch with a reason (owner, operator or admin): its reviews are withdrawn; cleanup removes it.",
         "dev_ui", True, True,
         body=_body({"repository": ("string", True, "The repository's name in the branch policy."),
                     "branch": ("string", True, "The checked-out or registered branch."),
@@ -931,8 +927,7 @@ ENDPOINTS = (
         "Commit everything in your checkout as your declared author identity; then submit it with reviews_submit.",
         "dev_ui", True, True, body=_body({**_CHECKOUT, "message": ("string", True, "The commit message.")})),
     _ep("checkout_merge", "checkout", "POST", "/api/checkouts/merge",
-        "Merge the default branch or a registered branch into your checkout (how a bundle's meta review is made); a "
-        "conflict stays unfinished for edit or write, then commit, or abort.",
+        "Merge the default or a registered branch into your checkout; a conflict stays open for edit, then commit or abort.",
         "dev_ui", True, True, body=_body({**_CHECKOUT,
                                           "from": ("string", False, "The branch to bring in: the default branch or a registered branch."),
                                           "message": ("string", False, "The merge commit's message; one is written when omitted."),
