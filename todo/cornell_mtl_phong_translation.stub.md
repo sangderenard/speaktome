@@ -1,0 +1,3 @@
+# Preserve authored MTL finish in Studio preview
+
+SpeakToMe ticket `1df6b6ee7ec5401f99a0942ec8aadbdb` remains investigating. The exact CornellBox Original archive in Downloads retains diffuse colors and light emission in PBR. Its authored `Ks=0`, `Ns=10` are not carried as Phong rows; imported rows inherit white plaster's 0.025 specular strength and shininess 4. Carry authored MTL Phong fields through the existing Spectral importer and Turing Studio material tables, then verify the Original edition in preview and rays. Separately replay the direct local OBJ chooser. The owner has confirmed the Cornell scene works; do not treat this finish gap as a renewed dark-scene failure.
