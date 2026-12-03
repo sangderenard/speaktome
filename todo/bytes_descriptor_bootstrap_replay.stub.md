@@ -1,0 +1,11 @@
+# Full LZ bootstrap replay
+
+The 2026-12-02 sanctioned full-source replay completed and refused at `_longest_matches` Indexed value 67 without a settled dtype. Inspect the saved unit `failure.json` and exact source/descriptor/identity cells for that value, then resolve the `int64` versus `unknown` physical ProgramABI alternatives without guessing a type. Rerun the full product only after a source-grounded repair; verify the native encoder result before closing ticket `ebf86a389aa442c6931390973a245ae4`.
+
+The refusal occurs during `planned_shell.refresh_hierarchy_plan()` before the later positional return-member class rule. Trace the hash member and loop-input ABI proof at or before that refresh. The related reserve-call ticket already has both of its repairs in this replay; it cannot be verified until the earlier dtype refusal is cleared.
+
+Current-main direct replay `C:/temp/lz_dtype_direct_1202` now stops sooner in SSA control lowering at `precompile_to_ssa.py:23075`: the full positional projection has no exact closed read-phase proof. Inspect the full nested zip loop's source/alias/activity cells through the existing `owned_child_read_phase_sources` contract first, without weakening its safety refusal. The separate fresh resolved-plan unit run `C:/temp/lz_dtype_unit_1202` refused at `topk` value126 and must not be substituted for this direct route.
+
+The saved failure book in `C:/dev/Powershell/turing/artifacts/identity_logs/lz_encode.20261202T140036.failed.log.xz` has int64 span ABIs for loop inputs `hashes` 2 and `powers` 9, but lacks scalar ABI rows for Indexed67 and its index66. These are required by the existing positional child read-phase reader. Identify whether an earlier read-phase gate also fails before editing the producer proof.
+
+The external trace `C:/temp/lz_read_phase_trace_1202.jsonl` resolved that ordering: the first refusal is on `source_owned_child_read_phase.py:305`, fetching the Indexed result ABI after the index ABI lookup succeeded. The trace does not identify the specific Indexed node. The authored reads are tensor-vector gathers; the incumbent branch then checks for scalar rank-zero results, so investigate the exact vector read/lifetime contract before proposing a type post or relaxing the safety gate.
