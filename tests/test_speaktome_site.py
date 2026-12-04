@@ -129,7 +129,9 @@ def test_manual_pages(tmp_path):
     assert targets
     for target in targets:
         assert f'href="{S.address(target)}.html"' in text
-    assert "see-also (outgoing)" in text
+    assert "<h3>See also</h3>" in text
+    assert "see-also (outgoing)" not in text
+    assert "see-also (incoming)" not in text
     assert "<h3>Part of</h3>" in text
     assert "contained-by (outgoing)" not in text
     # breadcrumbs: section then manual root

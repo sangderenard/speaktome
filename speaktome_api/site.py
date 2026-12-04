@@ -31,8 +31,10 @@ _MEMO = 4
 INDEX = "index"
 SENTENCE = "Generated from a graph: each place is a page, each edge is a link."
 _SKIP = {"identity", "name", "kind", "summary", "text", "schema"}
-# Containment reads as plain words; other relationships keep "<relationship> (<direction>)".
-_HEADINGS = {("contained-by", "incoming"): "Inside this place", ("contained-by", "outgoing"): "Part of"}
+# Containment and the manual's see-also read as plain words; other relationships keep
+# "<relationship> (<direction>)".
+_HEADINGS = {("contained-by", "incoming"): "Inside this place", ("contained-by", "outgoing"): "Part of",
+             ("see-also", "outgoing"): "See also", ("see-also", "incoming"): "Pages that refer here"}
 
 
 def address(identity: str) -> str:
