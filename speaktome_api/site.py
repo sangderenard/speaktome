@@ -159,11 +159,13 @@ class Atlas:
             if text is not None:
                 out.append(f"<pre>{_e(text)}</pre>")
             shown = "\n" + _lines(text or "") + "\n"
-            # A blank field says nothing, and a field whose lines the text above already has as whole lines (a man
-            # page's STATUS, say) is not said twice; a short value such as section "1" is only part of a line there.
+            # A blank field says nothing, and a man page's STATUS, whose lines the text above already has as whole
+            # lines, is not said twice. Every other field is listed whatever the text says: a value such as section
+            # "1" may well stand alone on some line of the text and still be the only place it is labelled.
             fields = [(k, v) for k, v in world.items()
                       if k not in _SKIP and isinstance(k, str) and isinstance(v, (str, int, float, bool))
-                      and not (isinstance(v, str) and (not _lines(v) or "\n" + _lines(v) + "\n" in shown))]
+                      and not (isinstance(v, str) and (not _lines(v) or (
+                          k == "status" and "\n" + _lines(v) + "\n" in shown)))]
             if fields:
                 out.append("<dl>")
                 for key, value in fields:

@@ -152,6 +152,20 @@ def test_field_already_in_text_is_not_repeated(tmp_path):
     assert "<dt>status</dt>" not in atlas.page(S.address(blank["identity"])).decode("utf-8")
 
 
+def test_only_status_is_dropped_for_being_in_text(tmp_path):
+    # A value standing alone on a line of the text is still listed unless it is the STATUS field.
+    doc = {"schema": "abstract-ui-div-map-v0", "identity": "root", "name": "Root",
+           "regions": [{"identity": "p", "name": "P"}],
+           "tracks": [{"source": "p", "target": "root", "relationship": "contained-by"}],
+           "world": {"objects": [{"identity": "p", "name": "p", "section": "1", "note": "ready now",
+                                  "status": "ready now",
+                                  "text": "EXAMPLE\n    1\n\nSTATUS\n    ready now\n"}]}}
+    page = make_site(tmp_path).open("standalone", doc).page(S.address("p")).decode("utf-8")
+    assert "<dt>section</dt>" in page
+    assert "<dt>note</dt>" in page
+    assert "<dt>status</dt>" not in page
+
+
 # -- cache ---------------------------------------------------------------------------------------------------
 def test_cache_through(tmp_path):
     atlas = make_site(tmp_path).open("house", small_map())
