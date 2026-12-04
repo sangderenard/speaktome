@@ -154,9 +154,13 @@ class Atlas:
         small = (_e(kind) + " &middot; " if kind else "") + _e(identity)
         out.append(f'<p class="id">{small}</p>')
         world = self._world.nodes.get(identity)
+        # A place that is no object of the world (a section, say) may still carry a summary on its layout record.
+        summary = world.get("summary") if isinstance(world, dict) else None
+        if not isinstance(summary, str):
+            summary = record.get("summary")
+        if isinstance(summary, str):
+            out.append(f"<p>{_e(summary)}</p>")
         if isinstance(world, dict):
-            if isinstance(world.get("summary"), str):
-                out.append(f"<p>{_e(world['summary'])}</p>")
             text = world.get("text") if isinstance(world.get("text"), str) else None
             if text is not None:
                 out.append(f"<pre>{_e(text)}</pre>")
