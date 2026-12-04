@@ -121,9 +121,13 @@ def test_manual_pages(tmp_path):
     assert "contained-by (incoming)" not in root
     assert "abstract-ui-div-map-v0" not in root
     assert f"<p>{html.escape(speaktome_man.INTRODUCTION)}</p>" in root
-    verbs = atlas.page(S.address(speaktome_man.ROOT + "/1")).decode("utf-8")
-    assert f"<p>{html.escape(speaktome_man.SECTION_SUMMARIES['1'])}</p>" in verbs
-    assert "<dt>summary</dt>" not in root + verbs
+    assert "<dt>summary</dt>" not in root
+    assert sorted(speaktome_man.SECTION_SUMMARIES) == sorted(speaktome_man.SECTIONS) == ["1", "5", "7"]
+    for section, summary in speaktome_man.SECTION_SUMMARIES.items():
+        page = atlas.page(S.address(f"{speaktome_man.ROOT}/{section}")).decode("utf-8")
+        paragraph = f"<p>{html.escape(summary)}</p>"
+        assert page.count(paragraph) == 1, section
+        assert "<dt>summary</dt>" not in page, section
 
     go = next(o for o in doc["world"]["objects"] if o["identity"].endswith("/1/go"))
     text = atlas.page(S.address(go["identity"])).decode("utf-8")
