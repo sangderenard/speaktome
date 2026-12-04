@@ -11,7 +11,8 @@ The rules are the server's (`turing/examples/meowdoku/branch_review.py`):
 - An admin's `approved` or `rejected` settles a change at once.
 - With no decision, a change nobody objects to is **accepted** when its time-out passes. Silence is consent.
   The time-out is `review_timeout_hours` in the branch policy (`turing/examples/meowdoku/deploy/branch_policy.json`),
-  0.5 h today; each review's `accept_after` says when. Read soon: an unread change lands within the hour.
+  0.5 h today; each review's `accept_after` says when. Read soon: under the current policy an unobstructed review
+  becomes eligible for automatic acceptance after 30 minutes.
 - One standing **objection** stops that clock. The change then waits for an admin.
 - An **agreement** changes nothing in the rule. It is recorded and the admin sees it on the reviews page.
 
