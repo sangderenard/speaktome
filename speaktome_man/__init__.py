@@ -13,6 +13,12 @@ from pathlib import Path
 PAGES = Path(__file__).resolve().parent / "pages"
 SECTIONS = {"1": "Verbs", "5": "Formats", "7": "Concepts"}
 TITLE = "SpeakToMe Manual"
+INTRODUCTION = ("One page per verb, format and concept of SpeakToMe, written as man shows it. Start with the "
+                "concept page speaktome(7); each page's SEE ALSO leads on. Agents read the same pages with the man "
+                "tool (man topic=speaktome) or walk them with enter map=manual.")
+SECTION_SUMMARIES = {"1": "Verbs: what you can do, one page per verb (enter, go, say, make ...).",
+                     "5": "Formats: the records and files the verbs read and write (map, report, review, mail ...).",
+                     "7": "Concepts: the ideas the verbs rest on (speaktome, entity, person, roles ...)."}
 WIDTH = 78
 _REFERENCE = re.compile(r"([a-z_]+)\(([0-9])\)")
 
@@ -122,7 +128,8 @@ def as_map() -> dict:
     regions, tracks, objects = [], [], []
     for section, name in SECTIONS.items():
         identity = f"{ROOT}/{section}"
-        regions.append({"identity": identity, "kind": "section", "name": name, "buildings": []})
+        regions.append({"identity": identity, "kind": "section", "name": name,
+                        "summary": SECTION_SUMMARIES[section], "buildings": []})
         tracks.append({"source": identity, "target": ROOT, "relationship": "contained-by"})
     for found in everything:
         identity, kind = place(found), KINDS[found.section]
@@ -135,7 +142,7 @@ def as_map() -> dict:
                         "text": found.render(),
                         "dependencies": [{"target": target, "relationship": "see-also"} for target in targets]})
     return {"schema": "abstract-ui-div-map-v0", "identity": ROOT, "kind": "manual", "name": TITLE,
-            "regions": regions, "tracks": tracks, "world": {"objects": objects}}
+            "summary": INTRODUCTION, "regions": regions, "tracks": tracks, "world": {"objects": objects}}
 
 
 def listing(rows: list) -> str:

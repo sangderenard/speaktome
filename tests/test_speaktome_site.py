@@ -120,6 +120,10 @@ def test_manual_pages(tmp_path):
     assert "<h3>Inside this place</h3>" in root
     assert "contained-by (incoming)" not in root
     assert "abstract-ui-div-map-v0" not in root
+    assert f"<p>{html.escape(speaktome_man.INTRODUCTION)}</p>" in root
+    verbs = atlas.page(S.address(speaktome_man.ROOT + "/1")).decode("utf-8")
+    assert f"<p>{html.escape(speaktome_man.SECTION_SUMMARIES['1'])}</p>" in verbs
+    assert "<dt>summary</dt>" not in root + verbs
 
     go = next(o for o in doc["world"]["objects"] if o["identity"].endswith("/1/go"))
     text = atlas.page(S.address(go["identity"])).decode("utf-8")
@@ -240,6 +244,17 @@ def test_prune_old_digests(tmp_path):
 
 
 # -- hostile data --------------------------------------------------------------------------------------------
+def test_layout_summary_is_a_fallback_and_escaped(tmp_path):
+    doc = hostile_map()
+    doc["regions"][0]["summary"] = "layout <i>only</i>"
+    doc["regions"].append({"identity": "plain", "name": "Plain", "summary": "<b>bare</b>"})
+    atlas = make_site(tmp_path).open("fallback", doc)
+    owned = atlas.page(S.address('r/<b>"x"')).decode("utf-8")
+    assert "&lt;script&gt;s&lt;/script&gt;" in owned and "layout" not in owned, "the world summary wins"
+    plain = atlas.page(S.address("plain")).decode("utf-8")
+    assert "<p>&lt;b&gt;bare&lt;/b&gt;</p>" in plain and "<b>" not in plain
+
+
 def test_hostile_escaped(tmp_path):
     atlas = make_site(tmp_path).open("evil", hostile_map())
     identity = 'r/<b>"x"'
