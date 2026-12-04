@@ -52,6 +52,11 @@ def _e(value) -> str:
     return html.escape(str(value))
 
 
+def _lines(value: str) -> str:
+    """The text's non-blank lines, each without its surrounding whitespace."""
+    return "\n".join(line.strip() for line in value.splitlines() if line.strip())
+
+
 _STYLE = """
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--dim:#6b6a63;--link:#1a52a8;--box:#efede6;--rule:#d9d6cb}
 @media (prefers-color-scheme: dark){:root{--bg:#161614;--fg:#e8e6df;--dim:#a09e94;--link:#8db4f0;--box:#23231f;--rule:#3a3934}}
@@ -150,10 +155,15 @@ class Atlas:
         if isinstance(world, dict):
             if isinstance(world.get("summary"), str):
                 out.append(f"<p>{_e(world['summary'])}</p>")
-            if isinstance(world.get("text"), str):
-                out.append(f"<pre>{_e(world['text'])}</pre>")
+            text = world.get("text") if isinstance(world.get("text"), str) else None
+            if text is not None:
+                out.append(f"<pre>{_e(text)}</pre>")
+            shown = "\n" + _lines(text or "") + "\n"
+            # A blank field says nothing, and a field whose lines the text above already has as whole lines (a man
+            # page's STATUS, say) is not said twice; a short value such as section "1" is only part of a line there.
             fields = [(k, v) for k, v in world.items()
-                      if k not in _SKIP and isinstance(k, str) and isinstance(v, (str, int, float, bool))]
+                      if k not in _SKIP and isinstance(k, str) and isinstance(v, (str, int, float, bool))
+                      and not (isinstance(v, str) and (not _lines(v) or "\n" + _lines(v) + "\n" in shown))]
             if fields:
                 out.append("<dl>")
                 for key, value in fields:

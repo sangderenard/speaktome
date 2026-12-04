@@ -138,6 +138,20 @@ def test_manual_pages(tmp_path):
     assert "<script" not in text
 
 
+def test_field_already_in_text_is_not_repeated(tmp_path):
+    doc = speaktome_man.as_map()
+    pages = [o for o in doc["world"]["objects"]
+             if isinstance(o.get("status"), str) and o["status"].strip() and o["status"].strip() in o.get("text", "")]
+    assert pages, "the manual has a verb whose STATUS is both in its text and in a field"
+    atlas = make_site(tmp_path).open("manual", doc)
+    page = atlas.page(S.address(pages[0]["identity"])).decode("utf-8")
+    assert "<dt>status</dt>" not in page
+    assert page.count(html.escape(pages[0]["status"].strip())) == 1
+    assert "<dt>section</dt>" in page
+    blank = next(o for o in doc["world"]["objects"] if o.get("status") == "")
+    assert "<dt>status</dt>" not in atlas.page(S.address(blank["identity"])).decode("utf-8")
+
+
 # -- cache ---------------------------------------------------------------------------------------------------
 def test_cache_through(tmp_path):
     atlas = make_site(tmp_path).open("house", small_map())
