@@ -137,7 +137,8 @@ Audit:
 - `native_package.py`: `pieces_from_equations(..., precision_policies=)`, plus a `Precision` binding.
 - `external_functions.py`: passes `precision_policy` through to the source writer.
 - `elementwise.py`: `where` with Precision or rational arms delegates to `extended_precision.where`.
-- `signal_symbolic.py`: **reverted at the end of this audit (A12).**
+- **CORRECTION, 2026-12-05 (later): A12 was wrong.** Codex (turing `f99da0e9`, hazards `20261205T154646Z_codex-precision-lane-truncation.md`) found two `materialise("exp", order)` calls, orders 38 and 22, posting different `FUNCTION_OUTPUT` values to `('exp_core', 0)` in one book. So naming each core by its order was the right fix, and it is now on main. My traced rerun showed no core compile and I read that as disproof; I did not establish why the hook saw nothing. The same commit fixed the ground lead's refusal and measured it at 3.12e-14 against 60 digits (faithful tier). The truncation goal is met for the ground lead.
+- `signal_symbolic.py`: **reverted at the end of this audit (A12), wrongly (see the correction above).**
   - I had renamed the core program to `{name}_core_order{order}`, with a source comment claiming two orders collided.
   - The traced run did not support that claim, so the file is back to the committed code (empty diff).
 - `process_graph_fusion.py`: shows as modified, but the diff is empty ignoring line endings. Debug was added and removed.
