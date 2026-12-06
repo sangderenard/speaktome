@@ -38,6 +38,30 @@ of three clean spots, so the remaining work is to measure the merge-only
 screen contribution and its relative scale against the GPU caustic photo.
 The 403 browser account gate also remains open.
 
+## 2026-12-06 emitter replay correction
+
+Spectral head `ebacab9727149ed604d28551bdf686b9a65d070f` corrects two
+SourceRec12 replay contracts. The native emitter launcher offsets its ray
+origin by `EPS*200 = 2e-7 m`, while its BDPT root record stores the emitter
+face point. Studio replay had used the face point as a ray origin: 1,195 of
+2,736 exact-bench roots re-hit their own emitting triangle at zero distance.
+The shared replay-origin helper now applies that offset only at native
+`submit_rays`; SourceRec12 retains the face point required by timed
+relocation. A light-only audit then found zero own-triangle hits and about
+1,906 screen arrivals at vertex 2, versus about 1,032 before. The ordinary
+caustic photo still resolves three colored spots.
+
+The root's spectral beta is already linear `area * emission / count`. Native
+caustic tracing takes its square root because it later squares amplitude to
+flux. T5 uses path beta linearly; using the square root there inflated its
+all-pairs output. On the 128 px screen-side bench, T5 all-pairs RGB energy
+changed from about `177.9` to `0.02966`, and VM from about `1.74647` to
+`0.000308863` across independently sampled runs. The focused Studio suites
+passed 39/39, including a live own-triangle replay gate and a bridge beta
+contract gate. The full T5 preview remains noisy under automatic exposure;
+Phong/ray brightness and convergence are still open. Exact logs, images,
+and the scope of each comparison are in `engine_toy/LIGHT_TABLE_CONTINUATION.md`.
+
 ## Prompt History
 
 - User: “engine_toy\\LIGHT_TABLE_CONTINUATION.md”
