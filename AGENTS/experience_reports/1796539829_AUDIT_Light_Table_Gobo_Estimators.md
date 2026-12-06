@@ -27,6 +27,17 @@ The matched image evidence supports a missing camera-side merge of post-prism sc
 
 Verify a CPU VM estimator against the existing GPU VCM on a controlled non-optical fixture, then apply the verified native merge to the full Studio fixture. Repeat the matched gobo photo comparison and submit an authenticated browser photo without changing the access policy.
 
+## 2026-12-06 follow-up
+
+Spectral head `59b7472` implements the CPU VCM merge on exact Studio T1–T4
+paths. A live glass fixture exposed and repaired a GPU material-uniform
+mismatch and a CPU delta-cut density omission. The new VCM gate and existing
+connection parity gate pass; a full 128 px bench run records 27,183 positive
+merge bands. Its displayed frame still has broad connection energy instead
+of three clean spots, so the remaining work is to measure the merge-only
+screen contribution and its relative scale against the GPU caustic photo.
+The 403 browser account gate also remains open.
+
 ## Prompt History
 
 - User: “engine_toy\\LIGHT_TABLE_CONTINUATION.md”
