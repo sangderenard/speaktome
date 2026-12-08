@@ -131,6 +131,7 @@ def as_map() -> dict:
         regions.append({"identity": identity, "kind": "section", "name": name,
                         "summary": SECTION_SUMMARIES[section], "buildings": []})
         tracks.append({"source": identity, "target": ROOT, "relationship": "contained-by"})
+    tracks.append({"source": ROOT, "target": place(page("speaktome", "7")), "relationship": "see-also"})
     for found in everything:
         identity, kind = place(found), KINDS[found.section]
         targets = [place(page(name, section)) for name, section in found.references()]

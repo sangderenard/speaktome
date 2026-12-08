@@ -118,6 +118,12 @@ def test_manual_pages(tmp_path):
     assert atlas.page("index") == atlas.page(S.address(atlas.root))
     root = atlas.page("index").decode("utf-8")
     assert "<h3>Inside this place</h3>" in root
+    start_address = S.address(speaktome_man.place(speaktome_man.page("speaktome", "7")))
+    assert "<h3>See also</h3>" in root
+    assert f'href="{start_address}.html">speaktome</a>' in root
+    assert b"<h1>speaktome</h1>" in atlas.page(start_address)
+    for section in speaktome_man.SECTIONS:
+        assert f'href="{S.address(f"{atlas.root}/{section}")}.html"' in root
     assert "contained-by (incoming)" not in root
     assert "abstract-ui-div-map-v0" not in root
     assert f"<p>{html.escape(speaktome_man.INTRODUCTION)}</p>" in root
