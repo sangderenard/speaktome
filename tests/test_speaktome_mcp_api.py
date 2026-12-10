@@ -155,8 +155,12 @@ def test_a_call_sends_exactly_the_declared_request():
     call(server, "messages_ack", up_to=7)
     assert fake.calls[-1]["path"] == "/api/messages/ack" and fake.calls[-1]["body"] == {"up_to": 7}
     assert fake.calls[-1]["method"] == "POST"
-    call(server, "reports_issue_create", title="t", description="d")
+    call(server, "reports_issue_create", title="t", description="d", client_key="k" * 16)
     assert fake.calls[-1]["headers"] == {"X-Meowdoku-Issue": "1", "X-Meowdoku-Entry": "mcp"}
+    before = len(fake.calls)
+    result, is_error, _ = call(server, "reports_issue_create", title="t", description="d")
+    assert is_error and "client_key" in result["error"] and len(fake.calls) == before, (
+        "the server refuses an issue without client_key, so the tool asks for it")
     call(server, "nodus_graph", instance="a b&c")
     assert fake.calls[-1]["path"] == "/api/nodus/graph?instance=a+b%26c"
 

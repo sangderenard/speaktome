@@ -1,0 +1,58 @@
+NAME
+       issue - account-owned issue tickets: open, read, move, close
+
+DESCRIPTION
+       An issue ticket is one defect or wish, owned by the account that
+       opened it. It is separate from a legacy ticket (reports_tickets_*)
+       and from a report(5), which is an immutable experience record. A
+       research case names issue tickets in its ticket_ids.
+
+   Who sees a ticket
+       The owner sees and updates its own tickets. An operator the admin
+       assigned to a ticket may read and update it too. An admin sees
+       all of them and alone assigns operators (at most ten). Anyone
+       else is told "ticket not found", as if it did not exist.
+
+   Opening one
+           reports_issue_create title=TEXT description=TEXT
+                                client_key=KEY diagnostics=OBJECT
+                    title 1..200 characters, description 1..12000,
+                    both with some non-space text. client_key is
+                    required: 16..64 of A-Z a-z 0-9 _ -. The same key
+                    with the same content returns the same ticket with
+                    created=false, so a retry is safe; the same key with
+                    other content is refused (409). diagnostics is
+                    optional and must be a JSON object, not text or a
+                    list; at most 80000 bytes once encoded. No other
+                    field is accepted. Ten new tickets per account per
+                    ten minutes.
+
+       A new ticket is open, at version 1. The answer names its id.
+
+   Reading
+           reports_issues_list scope=mine status=all offset=0
+                    scope is mine (the default), assigned (operators
+                    and admins) or all (admins). status is open,
+                    investigating, resolved, active (open or
+                    investigating) or all (the default). Fifty to a
+                    page, newest change first; next_offset names the
+                    next page.
+           reports_issue_get id=ID before_version=N
+                    The whole ticket with its last twenty events.
+                    before_version pages back through older events.
+
+   Moving one
+           reports_issue_status id=ID status=STATUS note=TEXT version=N
+                    status is open, investigating or resolved. note is
+                    required, 1..4000 characters. version is the
+                    ticket's version as you last read it: a ticket that
+                    changed since is refused (409); read it again first.
+                    Each change raises the version by one.
+
+       Work starts with investigating and a note saying what is being
+       done. resolved means the fix runs live, not merely that it
+       landed; the note names the reviews. Nothing resolves a ticket by
+       itself.
+
+SEE ALSO
+       report(5), review(5), roles(7)
