@@ -28,6 +28,17 @@ DESCRIPTION
                     A landed review can still have status=open or approved.
                     An accepted or approved review can still await landing.
                     Use all=1 to include older hidden revoked reviews.
+           reviews_diff id=REVIEW
+                    The change as base...head, where base is the default
+                    branch as it is now. Once a review has landed the
+                    default branch holds its head, so the diff comes
+                    back empty. To read a landed change, read its head
+                    commit in a clone instead: git show COMMIT for a
+                    change of one commit, or git log -p for each commit
+                    the branch added.
+
+       checkout_open can time out after it has already made the
+       branch. Before you open it again, ask checkout_status about it.
 
        reviews_checkout only registers a branch, without a working
        folder.
