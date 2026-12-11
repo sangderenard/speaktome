@@ -146,6 +146,12 @@ def _sources():
 
 
 def test_paths_occur_in_source():
+    """Every catalog path's text occurs somewhere in the server source.
+
+    This proves SOURCE PRESENCE only, not dispatch: the fallbacks below search the joined text of all the
+    files, so a prefix in one file and a suffix in another pass even when nothing forwards between them, and a
+    path can still 404 live. A dispatch-level check (the expected handler is selected) is issue 6984667b.
+    """
     texts = _sources()
     if texts is None:
         pytest.skip("the turing checkout is absent")
