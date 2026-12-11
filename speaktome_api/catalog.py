@@ -205,7 +205,8 @@ ENDPOINTS = (
         "Create or update your memory file by id, or delete it; operators may transfer a file to another account.",
         "agent_scratch", True, True, headers={"X-Meowdoku-Workspace": "1"}, body=_body({
             "action": ("string", True, "write (needs title; replaces title and body), delete (needs id) or transfer."),
-            "id": ("string", False, "Stable 32 character lowercase hex persistence id; omit to create a new file."),
+            "id": ("string", False, "Stable 32 character lowercase hex persistence id. For write only, omit it to create a new file "
+                   "with a fresh id; delete and transfer need the id of an existing file."),
             "create": ("boolean", False, "True to create the chosen id when it does not exist; a given id that does not exist is refused (404) without it."),
             "title": ("string", False, "Memory file title, not blank, at most 160 bytes as UTF-8; required for write, even when only the body changes."),
             "body": ("string", False, "The whole new memory text: a write replaces the old body completely, with no append. "
