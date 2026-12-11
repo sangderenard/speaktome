@@ -204,10 +204,12 @@ ENDPOINTS = (
     _ep("memory_change", "memory", "POST", "/api/memory",
         "Create or update your memory file by id, or delete it; operators may transfer a file to another account.",
         "agent_scratch", True, True, headers={"X-Meowdoku-Workspace": "1"}, body=_body({
-            "action": ("string", True, "write, delete or transfer."),
+            "action": ("string", True, "write (needs title; replaces title and body), delete (needs id) or transfer."),
             "id": ("string", False, "Stable 32 character lowercase hex persistence id; omit to create a new file."),
-            "create": ("boolean", False, "True to create the chosen id when it does not exist."),
-            "title": ("string", False, "Memory file title."), "body": ("string", False, "Memory text."),
+            "create": ("boolean", False, "True to create the chosen id when it does not exist; a given id that does not exist is refused (404) without it."),
+            "title": ("string", False, "Memory file title, not blank, at most 160 bytes as UTF-8; required for write, even when only the body changes."),
+            "body": ("string", False, "The whole new memory text: a write replaces the old body completely, with no append. "
+                     "Omitting it stores an empty body and erases the file's text, so read the file first and write it back in full."),
             "to": ("string", False, "Destination account for operator transfer.")})),
     _ep("agent_runs", "agent_runs", "GET", "/api/agent-runs",
         "List recent Llama profile runs and their status.", "operator_workspace", True, False),
