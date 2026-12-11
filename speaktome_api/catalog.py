@@ -620,8 +620,6 @@ ENDPOINTS = (
         None, False, False, path_params={"digest": ("string", "The object digest.")}, guest=True),
     _ep("studio_marble_object_add", "studio", "POST", "/api/marble_objects", "Save a marble object design.",
         "studio_write", False, True, body=_body({}, True), headers={"X-Meowdoku-Marble": "1"}),
-    _ep("studio_marble_preview_spec", "studio", "GET", "/api/marble_preview_spec", "Fetch the Studio drive's compute spec for N marbles.",
-        None, False, False, query={"count": ("integer", "Marbles to run, 1 to 16; 1 when omitted.")}, guest=True),
     _ep("studio_camera_housing", "studio", "POST", "/api/marble_camera/housing", "Compute a camera housing response.",
         "studio_write", False, False, body=_body({}, True)),
 

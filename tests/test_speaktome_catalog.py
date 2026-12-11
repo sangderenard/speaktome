@@ -135,7 +135,8 @@ def _sources():
     if not base.is_file():
         return None
     texts = [base.read_text(encoding="utf-8", errors="replace")]
-    for delegate in ("branch_review.py", "file_index.py", "relay.py", "core_git.py", "mail.py", "fortune.py"):       # route functions the server hands whole paths to
+    for delegate in ("branch_review.py", "file_index.py", "relay.py", "core_git.py", "mail.py", "fortune.py",
+                     "guest_review.py", "remote_connections.py", "connection_shares.py"):       # route functions the server hands whole paths to
         module = base.with_name(delegate)
         if module.is_file():
             texts.append(module.read_text(encoding="utf-8", errors="replace"))
@@ -158,6 +159,11 @@ def test_paths_occur_in_source():
         # then the parent directory and the last segment must each occur.
         parent, _, last = prefix.rstrip("/").rpartition("/")
         if parent + "/" in joined and last in joined:
+            continue
+        # Or a route table names the rest of the path after a base (for example /api/connections/suno/ plus "shared/tools").
+        parts = prefix.rstrip("/").split("/")
+        if any("/".join(parts[:k]) + "/" in joined and ('"%s"' % "/".join(parts[k:]) in joined or "'%s'" % "/".join(parts[k:]) in joined)
+               for k in range(3, len(parts))):
             continue
         missing.append((e["name"], prefix))
     assert not missing, missing
