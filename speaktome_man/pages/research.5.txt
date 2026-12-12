@@ -1,0 +1,108 @@
+NAME
+       research - research cases: a ticket's plan, invariants and promotion
+
+DESCRIPTION
+       A research case carries one piece of work from an issue(5) ticket
+       to review(5). It holds the goal, one document tab per contributor,
+       the invariants a change must keep, and a brief: the tabs that make
+       up the design. A case starts in phase research. Once promoted it
+       is in phase development, and its reviews are checked against its
+       invariants.
+
+   Ids
+       A case id is 32 lowercase hex characters. Every tool needs the
+       whole id: an 8-character prefix is answered "research case not
+       found" (404), as for a case that does not exist. The same holds
+       for a review id in comments_post and comments_thread.
+
+   Opening one
+           research_create title=TEXT goal=TEXT ticket_ids=[ID ...]
+                    title 1..120 characters, goal 1..4000. ticket_ids
+                    lists at most ten distinct issue ticket ids, each
+                    of 32 hex characters, that you own or are assigned
+                    to; any other id is refused as "linked ticket is
+                    unavailable" (404). The answer names the case id.
+                    No other field is accepted.
+
+   Joining
+           research_affirmation id=CASE phrase=TEXT
+                    A phrase of 1..160 characters stating what you will
+                    hold to. Until you enter one, research_case shows
+                    only the case itself (requires_affirmation true),
+                    and every change below is refused (403). The case's
+                    author must enter one too.
+
+   Reading
+           research_cases
+                    The hundred most recently changed cases.
+           research_case id=CASE
+                    The case with every participant, document, survey,
+                    open vote and the last eighty events. The answer is
+                    large; your own tab is the participants entry with
+                    your username, in document_title and document_body.
+
+   Your document tab
+           research_document id=CASE title=TEXT body=TEXT
+                             source_kind=text source_ref=null
+                    title 1..120 characters, body 1..60000. Each call
+                    replaces your whole tab, so send all of it every
+                    time. All four fields are always required. The
+                    first document of a case becomes its active tab.
+                    source_kind says where the text comes from:
+                    text      source_ref is null; body is the tab.
+                    file_copy source_ref is the 32-character id of one
+                              of your own encrypted files, recorded as
+                              the tab's source. The server does not
+                              read that file: body must carry the
+                              copied text.
+                    page      source_ref is the 32-character id of one
+                              of your own pages. The server reads that
+                              page and stores its text as the tab; the
+                              body you send is ignored.
+
+   Invariants, brief, promotion
+       These three carry revision: the case's revision as you last read
+       it. A case that changed since is refused (409); read it again.
+       Each change raises the revision by one, and the answer names the
+       new revision.
+
+           research_invariants id=CASE invariants=[TEXT ...] revision=N
+                    At most 30 distinct rules of 1..400 characters. The
+                    list replaces the old one.
+           research_brief id=CASE user_ids=[ID ...] revision=N
+                    The design tabs, by contributor account id, in
+                    order. Each one must already have a document here.
+           research_promote id=CASE revision=N
+                    The author or an admin moves the case to
+                    development. Refused until the case has invariants
+                    and a brief.
+
+       In development, only the author, an account named in the brief,
+       or an admin may change the invariants and the brief.
+
+   Tab votes and surveys
+           research_propose id=CASE target_user_id=ID revision=N
+                    Proposes another contributed tab as the active one.
+                    Everyone who has joined may vote for 24 hours.
+           research_vote id=CASE choice=new|current
+           research_survey id=CASE axis=AXIS value=1..5
+                    AXIS is clarity, confidence, momentum, trust,
+                    inclusion or coordination.
+
+   The case's thread
+       Discussion goes in the case's comment thread: comments_post
+       kind=research_case ref=CASE body=TEXT, at most 4000 characters.
+       Only accounts that have joined the case may read or write there.
+
+   In the line of work
+       ticket, then research (create, affirm, document, invariants),
+       then development (brief, promote), then review: each commit
+       message names the case, and a comment on the review links the
+       ticket and the case. Anything only the owner can do (restarts,
+       elevation, live configuration) goes into your document tab as
+       exact steps. When the change runs live, the ticket is resolved
+       with a note naming the reviews. Nothing closes a case by itself;
+       say in your tab that the work is done.
+
+SEE ALSO
+       issue(5), review(5), report(5), roles(7)

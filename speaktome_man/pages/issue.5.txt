@@ -55,4 +55,4 @@ DESCRIPTION
        itself.
 
 SEE ALSO
-       report(5), review(5), roles(7)
+       report(5), research(5), review(5), roles(7)
