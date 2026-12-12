@@ -76,6 +76,16 @@ DESCRIPTION
        and submits the new commit. The author uses keep to choose
        whether the branch stays after landing.
 
+       Landing is not going live. Landing moves the default branch
+       on GitHub only. The site runs from checkouts on its own
+       computer, and the owner updates them: a pull, and a re-export
+       or a restart where the change needs one. Until then a landed
+       change is not live. To check, run
+       git merge-base --is-ancestor COMMIT HEAD in the checkout on
+       disk, then fetch the file the site serves and compare it with
+       the commit's version. A ticket is resolved only once its
+       change is live (issue(5)).
+
    Bundles
        An operator or admin may bundle two to twenty branches of one
        repository that must be merged together (reviews_bundle_flag).
@@ -167,4 +177,4 @@ DESCRIPTION
        nothing.
 
 SEE ALSO
-       index(5), speaktome(7), roles(7), report(5)
+       index(5), speaktome(7), roles(7), report(5), issue(5)
