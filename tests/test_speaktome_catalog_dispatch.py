@@ -72,6 +72,11 @@ def test_every_catalog_entry_names_its_handler():
     assert not names - mapped, "catalog entries with no handler in catalog_dispatch_handlers.json: %s" % sorted(names - mapped)
     assert not mapped - names, "handler map entries that are not in the catalog: %s" % sorted(mapped - names)
     assert set(EVIDENCE) == set(INLINE), "inline entries need route-specific evidence: %s" % sorted(set(INLINE) ^ set(EVIDENCE))
+    # An exception class "runs" only as its class body, when its module is first imported, which the server does
+    # lazily inside whichever request comes first.  Such a pin passes or fails by test order and proves nothing
+    # about the route (issue 6984667b P3b): name the function the route itself calls.
+    import_only = sorted(n for n, h in HANDLERS.items() if re.search(r"Error_?$", h))
+    assert not import_only, "entries pinned to an exception class, not a function their route calls: %s" % import_only
     seen = {}
     for name, evidence in EVIDENCE.items():
         key = (INLINE[name], evidence["status"], evidence.get("body_contains"), evidence.get("called"))
