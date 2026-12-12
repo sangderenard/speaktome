@@ -62,6 +62,10 @@ def probe():
             sys.path.append(str(extra))
     from meowdoku_dispatch_probe import DispatchProbe
     with DispatchProbe(timeout=10) as running:
+        # An empty file index beside the accounts database (where server.py's [FILES] route looks), so that
+        # files_search and files_summary get past "not built yet" (503) into their own functions.
+        from meowdoku import file_index
+        file_index.connect(Path(running.sessions.accounts_db).with_name("file_index.db")).close()
         yield running
 
 
@@ -114,6 +118,18 @@ def test_catalog_entry_dispatches_to_its_handler(probe, entry):
         evidence = EVIDENCE[name]
         result = _evidence_request(probe, entry["method"], path, evidence)
         assert _shows(result, evidence), (name, evidence, result.status, result.body[:200])
+
+
+def test_shared_router_entries_tell_apart(probe):
+    """Entries handed to one router must each reach their own function: a path drifting to its sibling must fail.
+    files_search and files_summary both run file_index:http_route, so each sends its request and must not run the
+    other's pin (review 8d40b1c4, codex 2137)."""
+    by_name = {e["name"]: e for e in ENDPOINTS}
+    for name, sibling in (("files_search", "files_summary"), ("files_summary", "files_search")):
+        result = probe.request(by_name[name]["method"], _path(by_name[name]), https=True)
+        assert result.status == 200, (name, result.status, result.body[:200])
+        assert result.called(HANDLERS[name]), (name, HANDLERS[name], sorted(set(result.calls)))
+        assert not result.called(HANDLERS[sibling]), (name, "also runs", HANDLERS[sibling])
 
 
 INLINE_ENTRIES = sorted((e for e in ENDPOINTS if e["name"] in INLINE), key=lambda e: e["name"])
