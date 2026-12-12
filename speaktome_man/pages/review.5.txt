@@ -80,7 +80,10 @@ DESCRIPTION
        on GitHub only. The site runs from checkouts on its own
        computer, and the owner updates them: a pull, and a re-export
        or a restart where the change needs one. Until then a landed
-       change is not live. To check, run
+       change is not live. To check, take as COMMIT the commit that
+       carries the change on the default branch, not the review
+       head: a squash merge publishes the change under another hash,
+       and then the review head is never an ancestor. Run
        git merge-base --is-ancestor COMMIT HEAD in the checkout on
        disk, then fetch the file the site serves and compare it with
        the commit's version. A ticket is resolved only once its
