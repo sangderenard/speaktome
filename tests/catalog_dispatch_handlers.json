@@ -366,5 +366,88 @@
   "reports_tickets_status": "do_POST",
   "reports_tickets_submit": "do_POST",
   "studio_marble_object_add": "do_POST"
+ },
+ "inline_evidence": {
+  "authority_self": {
+   "status": 200,
+   "body_contains": "\"highest\""
+  },
+  "authority_grant": {
+   "status": 400,
+   "body_contains": "expected username, group and enabled"
+  },
+  "compile_lowering_checkin": {
+   "status": 400,
+   "body_contains": "lease_id"
+  },
+  "compile_lowering_checkout": {
+   "status": 400,
+   "body_contains": "purpose must be [family, name]"
+  },
+  "identity_keep": {
+   "headers": {
+    "X-Meowdoku-Preview": "1",
+    "Content-Type": "application/json"
+   },
+   "body": "{}",
+   "status": 401,
+   "body_contains": "a live preview is required"
+  },
+  "identity_preview": {
+   "headers": {
+    "X-Meowdoku-Preview": "1",
+    "Content-Type": "application/json"
+   },
+   "body": "{}",
+   "status": 409,
+   "body_contains": "already signed in"
+  },
+  "identity_recover": {
+   "headers": {
+    "X-Meowdoku-Preview": "1",
+    "Content-Type": "application/json"
+   },
+   "body": "{}",
+   "status": 409,
+   "body_contains": "sign out before restoring a preview"
+  },
+  "photo_submit": {
+   "status": 400,
+   "body_contains": "expected MRP1 application/octet-stream"
+  },
+  "play_action_batch": {
+   "status": 403,
+   "body_contains": "missing batch header"
+  },
+  "play_client_rays_engine": {
+   "status": 403,
+   "body_contains": "missing engine credential"
+  },
+  "play_clientlog": {
+   "status": 204,
+   "called": "private_record:Record._note"
+  },
+  "reports_tickets_status": {
+   "headers": {
+    "X-Meowdoku-Ticket": "1",
+    "Content-Type": "application/json"
+   },
+   "body": "{}",
+   "status": 400,
+   "body_contains": "invalid status update"
+  },
+  "reports_tickets_submit": {
+   "headers": {
+    "X-Meowdoku-Ticket": "1",
+    "Content-Type": "application/json"
+   },
+   "body": "[]",
+   "status": 400,
+   "body_contains": "report must be an object"
+  },
+  "studio_marble_object_add": {
+   "status": 403,
+   "body_contains": "missing marble object header"
+  }
  }
 }

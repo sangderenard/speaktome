@@ -11,17 +11,22 @@ The map names, for each entry, the most specific function the request ran: the r
 sweeps, keeping only functions every sweep ran (no comprehensions, no logging or access-check noise), so a
 chosen name does not depend on timing.  Entries the server serves
 inline in do_GET/do_POST, with no function of their own, are listed under "inline" and must at least not reach the
-server's "unknown endpoint" fallthrough.  A catalog entry missing from the map, or a map entry missing from the
+server's "unknown endpoint" fallthrough, and each carries route-specific evidence under "inline_evidence": a request
+(headers, body) whose answer only that route gives (its status and its own error text, or a function only it calls).
+Two inline routes of one verb both run do_GET/do_POST, so without that evidence a path drifting to another inline
+route would still pass; test_inline_evidence_tells_routes_apart sends each route's evidence request to every other
+inline route of the same verb and requires the evidence to fail there.
+A catalog entry missing from the map, or a map entry missing from the
 catalog, is a failure: a new entry must name its handler.
 
 The turing checkout is TURING_REPO, or the sibling ../turing.  When TURING_REPO is set and unusable the test fails;
-when it is unset and no sibling exists the tests are skipped with a warning, never silently.
+when it is unset and no sibling exists the dispatch tests are reported as xfail ("catalog dispatch check NOT RUN"),
+an outcome that shows in the summary even when warnings are suppressed.
 """
 import json
 import os
 import re
 import sys
-import warnings
 from pathlib import Path
 
 import pytest
@@ -32,7 +37,7 @@ sys.path.insert(0, str(ROOT))
 from speaktome_api import catalog  # noqa: E402
 
 MAP = json.loads((Path(__file__).with_name("catalog_dispatch_handlers.json")).read_text(encoding="utf-8"))
-HANDLERS, INLINE = MAP["handlers"], MAP["inline"]
+HANDLERS, INLINE, EVIDENCE = MAP["handlers"], MAP["inline"], MAP["inline_evidence"]
 PLACEHOLDER = "0123456789abcdef0123456789abcdef"
 ENDPOINTS = catalog.ENDPOINTS
 
@@ -45,8 +50,7 @@ def _turing():
     if given:
         pytest.fail("TURING_REPO=%s has no tests/meowdoku_dispatch_probe.py: the dispatch check cannot run" % given)
     message = ("catalog dispatch check NOT RUN: no turing checkout at %s; set TURING_REPO to run it" % repo)
-    warnings.warn(message)
-    pytest.skip(message)
+    pytest.xfail(message)
 
 
 @pytest.fixture(scope="module")
@@ -67,6 +71,27 @@ def test_every_catalog_entry_names_its_handler():
     assert not set(HANDLERS) & set(INLINE)
     assert not names - mapped, "catalog entries with no handler in catalog_dispatch_handlers.json: %s" % sorted(names - mapped)
     assert not mapped - names, "handler map entries that are not in the catalog: %s" % sorted(mapped - names)
+    assert set(EVIDENCE) == set(INLINE), "inline entries need route-specific evidence: %s" % sorted(set(INLINE) ^ set(EVIDENCE))
+    seen = {}
+    for name, evidence in EVIDENCE.items():
+        key = (INLINE[name], evidence["status"], evidence.get("body_contains"), evidence.get("called"))
+        assert evidence.get("body_contains") or evidence.get("called"), (name, "evidence needs body_contains or called")
+        assert key not in seen, "%s and %s have the same evidence, so it cannot tell them apart" % (seen.get(key), name)
+        seen[key] = name
+
+
+def _path(entry):
+    return re.sub(r"\{[^}]+\}", PLACEHOLDER, entry["path"])
+
+
+def _evidence_request(probe, method, path, evidence):
+    return probe.request(method, path, evidence.get("body"), headers=evidence.get("headers"), https=True)
+
+
+def _shows(result, evidence):
+    return (result.status == evidence["status"]
+            and evidence.get("body_contains", "").encode("utf-8") in result.body
+            and (not evidence.get("called") or result.called(evidence["called"])))
 
 
 @pytest.mark.parametrize("entry", ENDPOINTS, ids=[e["name"] for e in ENDPOINTS])
@@ -74,10 +99,29 @@ def test_catalog_entry_dispatches_to_its_handler(probe, entry):
     name = entry["name"]
     if name not in HANDLERS and name not in INLINE:
         pytest.fail("%s has no handler in catalog_dispatch_handlers.json" % name)
-    path = re.sub(r"\{[^}]+\}", PLACEHOLDER, entry["path"])
+    path = _path(entry)
     result = probe.request(entry["method"], path, https=True)
     assert b"unknown endpoint" not in result.body, (name, result.status, result.body[:200])
     if name in HANDLERS:
         assert result.called(HANDLERS[name]), (name, HANDLERS[name], result.status, sorted(set(result.calls)))
     else:
         assert result.called("Handler." + INLINE[name]), (name, INLINE[name], result.status)
+        evidence = EVIDENCE[name]
+        result = _evidence_request(probe, entry["method"], path, evidence)
+        assert _shows(result, evidence), (name, evidence, result.status, result.body[:200])
+
+
+INLINE_ENTRIES = sorted((e for e in ENDPOINTS if e["name"] in INLINE), key=lambda e: e["name"])
+
+
+@pytest.mark.parametrize("entry", INLINE_ENTRIES, ids=[e["name"] for e in INLINE_ENTRIES])
+def test_inline_evidence_tells_routes_apart(probe, entry):
+    """A path drifting to another inline route of the same verb must fail: each route's evidence request, sent to
+    every other inline route of that verb, must not show the evidence there."""
+    others = [e for e in INLINE_ENTRIES if e["method"] == entry["method"] and e["name"] != entry["name"]]
+    if not others:
+        pytest.skip("%s is the only inline %s route" % (entry["name"], entry["method"]))
+    evidence = EVIDENCE[entry["name"]]
+    for other in others:
+        result = _evidence_request(probe, other["method"], _path(other), evidence)
+        assert not _shows(result, evidence), (entry["name"], "evidence also shows at", other["name"], result.status)
