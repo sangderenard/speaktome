@@ -597,10 +597,11 @@ class Tools:
                   "settings": {"type": "object", "additionalProperties": True, "description": "A complete Studio settings record (object, the fully resolved "
                                "Exposure lighting profile, camera in metres); omit to use the host's baked defaults."}}),
             self.show)
-        add("enter", "Opens your one cursor on the live Nodus graph, manual, a page of your SQL reports, or the agent orientation (needs dev_ui).",
+        add("enter", "Opens your one cursor on the live Nodus graph, manual, a page of your SQL reports, the agent orientation, or your decision graph (needs dev_ui).",
             _obj({"map": {"type": "string", "enum": MAPS,
-                          "description": "system (default), manual, reports (own reports by default; scope=all needs administrator), or "
-                                         "orientation (every markdown file of the core in causal order, at your saved place; needs core_git)."},
+                          "description": "system (default), manual, reports (own reports by default; scope=all needs administrator), "
+                                         "orientation (every markdown file of the core in causal order, at your saved place; needs core_git), "
+                                         "or decisions (your decision graph, at your saved place)."},
                   "scope": {"type": "string", "enum": ["mine", "shared", "public", "all"], "description": "Reports scope: mine, shared groups, public signed-off, or administrator all."},
                   "offset": {"type": "integer", "minimum": 0, "maximum": 1000000, "description": "Reports or orientation map page offset."},
                   "category": {"type": "string", "enum": ["DOC", "TTICKET", "AUDIT", "LOG"], "description": "Reports map category filter."},

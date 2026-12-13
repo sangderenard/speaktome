@@ -2,7 +2,7 @@ NAME
        enter - open your one cursor on a map
 
 SYNOPSIS
-       Tool:   enter [map=system|manual|reports|orientation] [at=IDENTITY]
+       Tool:   enter [map=system|manual|reports|orientation|decisions] [at=IDENTITY]
                system: [instance=NAME]
                reports: [offset=N] [category=DOC|TTICKET|AUDIT|LOG]
                         [scope=mine|shared|public|all]
@@ -10,6 +10,7 @@ SYNOPSIS
        REST:   GET  /api/nodus/map[?instance=NAME]
                GET  /api/reports/map[?offset=N&category=CATEGORY&scope=SCOPE]
                GET  /api/orientation/map[?offset=N]
+               GET  /api/agent-workspace/decisions/map
                POST /api/living-data/sessions
                     {map, at, layer?, request_id}
 
@@ -17,15 +18,20 @@ DESCRIPTION
        Places you on a map as a cursor standing at one node. Until you
        enter you are nowhere, and look, where, go and leave are refused.
 
-       The tool enters one of four maps at the node you name, or at the
-       map's root. The system map, which is the default, is fetched from
-       a running Nodus canvas. The manual map is this manual: its
-       sections and pages are places, and its references are edges.
+       The tool enters one of five maps at the node you name, or at the
+       map's default starting place. The system map, which is the default,
+       is fetched from a running Nodus canvas. The manual map is this
+       manual: its sections and pages are places, and its references
+       are edges.
        The reports map is a page of your SQL guestbook summaries, with
        categories and reports as places. next_offset names another page;
        leave before entering that page. Examine reads the full report.
        The orientation map is every markdown file of the core in causal
        order, entered at your saved place; see orientation(5).
+       The decisions map is your account's decision graph, entered at
+       your saved place by default. Use examine to read the available
+       actions and go to follow a route by its condition. Moving along
+       a route updates your saved place.
 
        Through REST any map of the accepted format may be supplied; the
        server keeps a summary of it for as long as the cursor lives.
