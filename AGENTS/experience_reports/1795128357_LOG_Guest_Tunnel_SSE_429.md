@@ -24,7 +24,7 @@ The owner clarified that cookie and token states must both be checked, with an e
 
 ## Next Steps
 
-Use the timestamp and internal tunnel URL from the guest error to inspect OpenAI tunnel gateway diagnostics or support. Retest the guest plugin after that service accepts the SSE probe, then verify the preview account's authorized read-only catalog and issue views.
+The later guest calls in the 23:37 UTC follow-up completed the tunnel retry. Turing review `4134da03` landed on `main` at `071da1f9`. Record the deployed Turing SHA before running live acceptance. In the browser, record that a legacy scratch cookie imports before Keep and that a failed import blocks Keep. After a successful Keep, separately confirm the same files are available to the member account. On that deployment, verify the guest identity and read `research_cases` and `reports_issues_list` through the guest connector.
 
 ## Prompt History
 

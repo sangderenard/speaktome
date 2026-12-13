@@ -7,9 +7,12 @@ Operators and admins see `workspace_index`, `workspace_children`,
 Start with the index; read document bodies only as a task needs deeper context.
 Scenarios list document IDs in broad-to-specific order. Each permanent account
 also has private `scratch_files`, `scratch_file`, and `scratch_change` tools.
-Temporary preview accounts get the same account-owned scratch verbs. Their files
-remain with the account when the preview is kept as a member. Older scratch
-cookies are imported on the next scratch request and cleared by the host.
+Turing review `4134da03` landed on `main` at `071da1f9` with account-owned
+scratch for temporary previews. The host imports and clears an older scratch
+cookie on a scratch request. The register page imports it before Keep, and the
+files stay with the account when the preview becomes a member. Live acceptance
+requires the deployed Turing revision and separate checks for import before
+Keep and retention after Keep.
 The matching host contract and limits are in Turing's
 `examples/meowdoku/AGENT_WORKSPACE.md`.
 
