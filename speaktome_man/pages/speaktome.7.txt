@@ -9,6 +9,7 @@ DESCRIPTION
 
    The verbs
        Walking      enter, where, go, look, leave
+       Foyer demo   foyer, walk, turn, picture
        Speaking     say, pending, acknowledge, contacts
        Knowing      whoami, examine, show, man
        The system   system_digest, system_graph, system_tools,
@@ -89,4 +90,4 @@ DESCRIPTION
 
 SEE ALSO
        man(1), person(7), entity(7), narrator(7), roles(7), map(5),
-       message(5), report(5), cron(5), index(5), review(5)
+       message(5), report(5), cron(5), index(5), review(5), foyer(7)
