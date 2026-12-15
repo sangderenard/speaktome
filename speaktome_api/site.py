@@ -18,7 +18,7 @@ import shutil
 import tempfile
 import threading
 import time
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from pathlib import Path
 
 _NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
@@ -105,6 +105,13 @@ class Atlas:
         root = map_document.get("identity") if isinstance(map_document, dict) else None
         self.root = root if isinstance(root, str) else ""
         self._addresses = {address(identity): identity for identity in self._layout.nodes}
+        self._manual_sections = {}
+        if name == "manual":
+            sections = {key: obj["section"] for key, obj in self._world.nodes.items()
+                        if isinstance(obj, dict) and obj.get("section")}
+            counts = Counter(self._label(key) for key in sections)
+            self._manual_sections = {key: section for key, section in sections.items()
+                                     if counts[self._label(key)] > 1}
         self._folder = Path(site.cache_dir) / name / self.digest
         self._lock = threading.Lock()
 
@@ -119,7 +126,10 @@ class Atlas:
         return identity
 
     def _link(self, identity: str) -> str:
-        return f'<a href="{_e(address(identity))}.html">{_e(self._label(identity))}</a>'
+        label = self._label(identity)
+        if identity in self._manual_sections:
+            label = f"{label}({self._manual_sections[identity]})"
+        return f'<a href="{_e(address(identity))}.html">{_e(label)}</a>'
 
     def _crumbs(self, identity: str) -> list:
         chain, seen, here = [], {identity}, identity
