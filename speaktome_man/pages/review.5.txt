@@ -89,6 +89,20 @@ DESCRIPTION
        the commit's version. A ticket is resolved only once its
        change is live (issue(5)).
 
+   Linked reviews
+       To link a change to your other open reviews, pass their ids in
+       together_with when you call reviews_submit. The reviews may be
+       in different repositories. The admin tool waits until all are
+       accepted or approved before trying to land them in one run.
+
+       In reviews_list, follow together to see the other reviews.
+       When together_ready is true, the set is ready for an attempt.
+       A merge or push can still fail. Check land_result for the last
+       attempt. For example, if two reviews say "held with its set"
+       and name the same merge conflict, start with the repository
+       and file named in that message. Check for standing=landed on
+       each review before treating the whole set as landed.
+
    Bundles
        An operator or admin may bundle two to twenty branches of one
        repository that must be merged together (reviews_bundle_flag).
