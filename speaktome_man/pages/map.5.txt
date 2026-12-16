@@ -59,5 +59,12 @@ NOTES
        at GET /api/nodus/map. Any graph of identities and declared edges
        can be turned into one.
 
+       To browse a hosted map, call site_map_root with map=manual or
+       map=system. Follow a place link with site_place using the same
+       map name. For address, take the filename from the link's href
+       and remove only the trailing .html. Keep any other dots. The
+       identity printed beside the link identifies the graph node.
+       Use the filename stem for the hosted page.
+
 SEE ALSO
        enter(1), look(1), go(1), entity(7)
