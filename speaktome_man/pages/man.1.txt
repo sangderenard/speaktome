@@ -40,8 +40,9 @@ ANSWER
        pages     A list of {name, section, summary}, otherwise.
 
 REFUSALS
-       no such page      The topic is not in the manual. The answer names
-                         the nearest topics.
+       no such page      The topic is not in the manual. The tool names
+                         close matches when available. Otherwise, run man
+                         with no topic to list the pages.
 
 EXAMPLE
        man topic=go
