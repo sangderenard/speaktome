@@ -107,6 +107,18 @@ def test_digest_is_sha256_hex():
 
 
 # -- the manual ----------------------------------------------------------------------------------------------
+def test_manual_links_distinguish_same_name_pages(tmp_path):
+    atlas = make_site(tmp_path).open("manual", speaktome_man.as_map())
+    walk = atlas.render(f"{atlas.root}/1/walk")
+    for heading in ("See also", "Pages that refer here"):
+        links = walk.split(f"<h3>{heading}</h3>", 1)[1].split("</ul>", 1)[0]
+        for section in ("1", "7"):
+            target = S.address(f"{atlas.root}/{section}/foyer")
+            assert f'href="{target}.html">foyer({section})</a>' in links
+        picture = S.address(f"{atlas.root}/1/picture")
+        assert f'href="{picture}.html">picture</a>' in links
+
+
 def test_manual_pages(tmp_path):
     doc = speaktome_man.as_map()
     atlas = make_site(tmp_path).open("manual", doc)
