@@ -65,6 +65,20 @@ DESCRIPTION
        A decision and a landing are about one commit. A branch that
        moved is a different change and is submitted again.
 
+   Admin holds
+       An admin can pause an open, unlanded review with reviews_hold.
+       While the hold lasts, passing accept_after cannot cause the
+       review to be accepted or landed. In reviews_list, check held_at,
+       held_by and held_reason to see when, by whom and why the review
+       was paused.
+
+       When an admin calls reviews_release, a fresh 30-minute review
+       window begins. Read accept_after again for the new deadline.
+
+       If land_result says "held with its set", check the other reviews
+       under Linked reviews below. That message alone does not mean an
+       admin paused the review.
+
    Landing
        The admin tool lands an accepted or approved change without
        forcing. If the default branch already contains the reviewed
