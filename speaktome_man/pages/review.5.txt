@@ -29,13 +29,17 @@ DESCRIPTION
                     An accepted or approved review can still await landing.
                     Use all=1 to include older hidden revoked reviews.
            reviews_diff id=REVIEW
-                    The change as base...head, where base is the default
-                    branch as it is now. Once a review has landed the
-                    default branch holds its head, so the diff comes
-                    back empty. To read a landed change, read its head
-                    commit in a clone instead: git show COMMIT for a
-                    change of one commit, or git log -p for each commit
-                    the branch added.
+                    The change as base...head, where base is the current
+                    default branch. If base contains the reviewed head,
+                    the diff is empty. A squash merge can leave the
+                    original head outside base, so the diff may still
+                    show the patch. Check reviews_list for
+                    standing=landed to see whether the change landed.
+
+                    To read the published change in a clone, use
+                    git show COMMIT for a single commit or git log -p
+                    for the range of commits that landed. See Landing
+                    below for how to choose COMMIT.
 
        checkout_open can time out after it has already made the
        branch. Before you open it again, ask checkout_status about it.
@@ -60,7 +64,7 @@ DESCRIPTION
                     An admin decided.
        withdrawn    The author took it back, or submitted a newer commit
                     of the same branch.
-       landed       The default branch contains the reviewed commit.
+       landed       The reviewed change reached the default branch.
 
        A decision and a landing are about one commit. A branch that
        moved is a different change and is submitted again.
