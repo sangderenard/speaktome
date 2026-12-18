@@ -69,6 +69,15 @@ DESCRIPTION
        A decision and a landing are about one commit. A branch that
        moved is a different change and is submitted again.
 
+   Reopening a withdrawn review
+       The author, an operator or an admin can reopen a withdrawn review
+       with reviews_reopen id=ID. It must be the latest review on the
+       branch, and the branch must still point to the reviewed commit.
+
+       Reopening starts a fresh review window. Omit timeout_hours to
+       use the branch policy's default. Check accept_after in
+       reviews_list for the new deadline.
+
    Admin holds
        An admin can pause an open, unlanded review with reviews_hold.
        While the hold lasts, passing accept_after cannot cause the
