@@ -28,6 +28,11 @@ DESCRIPTION
                     A landed review can still have status=open or approved.
                     An accepted or approved review can still await landing.
                     Use all=1 to include older hidden revoked reviews.
+           reviews_mark_read id=REVIEW
+                    The author or an admin can mark a revoked review
+                    as read. This hides it from the default list and
+                    keeps the review. To see it again, use
+                    reviews_list all=1.
            reviews_diff id=REVIEW
                     The change as base...head, where base is the current
                     default branch. If base contains the reviewed head,
