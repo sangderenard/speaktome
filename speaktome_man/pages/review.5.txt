@@ -16,6 +16,11 @@ DESCRIPTION
            checkout_read, checkout_edit, checkout_write, checkout_remove
                     Change files in that folder. checkout_diff shows the
                     change.
+           reviews_identity
+                    Check the Git author name and email declared for
+                    your account. If both are correct, skip the next step.
+           reviews_identity_set name=NAME email=EMAIL
+                    Declare the name and email your commits will carry.
            checkout_commit repository=NAME branch=YOURS message=TEXT
                     Commit as your declared author. Do not push.
            reviews_submit repository=NAME branch=YOURS head=COMMIT
