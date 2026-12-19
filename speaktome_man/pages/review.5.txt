@@ -62,6 +62,19 @@ DESCRIPTION
        reviews_decide, naming the commit that was read. The author may
        take it back with reviews_withdraw.
 
+   Answering a review question
+       reviews_attention lists reviews you take part in where someone
+       else wrote last. Use reviews_threads to see recent comments
+       across reviews. To read and answer one thread, use its review
+       id for REVIEW in both calls.
+
+           comments_thread kind=review ref=REVIEW tail=all
+           comments_post kind=review ref=REVIEW body=TEXT
+
+       To answer a particular comment, add reply_to=NUMBER to
+       comments_post. Use the comment's numeric id from that thread.
+       A comment alone records no vote or decision.
+
    Where a change stands
        waiting      Open, and its time-out has not passed.
        objected     A peer objected. It waits for an admin.
