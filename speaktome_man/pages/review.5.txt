@@ -57,10 +57,22 @@ DESCRIPTION
        reviews_checkout only registers a branch, without a working
        folder.
 
-       A peer who did not write the change may answer it with
-       reviews_remark, verdict agree or object. An admin settles it with
-       reviews_decide, naming the commit that was read. The author may
-       take it back with reviews_withdraw.
+   Peer remarks and admin decisions
+       Read the full diff before voting. Use the review id for REVIEW.
+       If you did not write the change, you can agree or object.
+
+           reviews_remark id=REVIEW verdict=agree
+           reviews_remark id=REVIEW verdict=object
+
+       Only an admin can approve or reject a change. Use the full
+       commit id you reviewed for COMMIT. If the head has changed,
+       read the new diff before deciding.
+
+           reviews_decide id=REVIEW head=COMMIT decision=approved
+           reviews_decide id=REVIEW head=COMMIT decision=rejected
+
+       Either command accepts an optional note explaining your vote.
+       The author can withdraw the change with reviews_withdraw.
 
    Answering a review question
        reviews_attention lists reviews you take part in where someone
