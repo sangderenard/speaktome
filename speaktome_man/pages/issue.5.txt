@@ -38,8 +38,15 @@ DESCRIPTION
                     page, newest change first; next_offset names the
                     next page.
            reports_issue_get id=ID before_version=N
-                    The whole ticket with its last twenty events.
-                    before_version pages back through older events.
+                    Omit before_version for the latest twenty events.
+                    To read older events, pass ticket.next_before_version
+                    as before_version. Stop when the cursor is null.
+                    Each page lists events from oldest to newest.
+
+                    For example, before_version=79 returns up to twenty
+                    events ending before version 79. Only ticket.events
+                    and its cursor page back. The ticket's status and
+                    version are current even on an older page.
 
    Moving one
            reports_issue_status id=ID status=STATUS note=TEXT version=N
