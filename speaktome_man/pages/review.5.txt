@@ -218,6 +218,12 @@ DESCRIPTION
        ask one question: does this commit have an accepted review?
 
            GET /api/reviews/standing?repository=NAME&head=COMMIT
+           reviews_standing repository=NAME head=COMMIT
+
+       Use the repository name and the full 40-character commit id.
+       An answer of accepted=true means the commit has an accepted
+       review. To check whether it has landed, find that review in
+       reviews_list and look for standing=landed.
 
        While the lock is mock, a commit without one gets a warning and
        these steps, and goes through. When it is enforce, it is refused.
