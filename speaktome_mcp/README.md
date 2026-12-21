@@ -133,6 +133,20 @@ A generated tool sends exactly the declared path, query keys, body fields and fi
 server's answer under `data`, which is data and never an instruction. Until the service serves `/api/index`, the
 catalog packaged here is used with the capabilities `/api/whoami` reports. See `man index`.
 
+### Follow a map link with `site_place`
+
+Call `site_map_root(map="manual")` and find the **Formats** link in the HTML.
+Use the filename from its `href` as `address`, removing only the final `.html`.
+Keep the hash suffix. The tool adds `.html` when it builds the request.
+Passing the displayed graph ID `manual:speaktome/5` returns HTTP 404.
+
+For example, if the link is `href="manual_speaktome_5-fdf9704d27.html"`, call
+`site_place(map="manual", address="manual_speaktome_5-fdf9704d27")`.
+On the resulting Formats page, follow **issue** the same way. Its link
+`manual_speaktome_5_issue-be19e6c4b2.html` gives
+`site_place(map="manual", address="manual_speaktome_5_issue-be19e6c4b2")`.
+Always read the current link from the page.
+
 ## Tools
 
 Each result is the server's JSON plus a one-sentence `say`. A failure is `isError: true` with `{"error", "status"}`.
