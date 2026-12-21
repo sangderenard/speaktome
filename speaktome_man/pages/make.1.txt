@@ -15,9 +15,19 @@ DESCRIPTION
 
        category is DOC, TTICKET, AUDIT or LOG, with the original
        guestbook meanings. body follows that category's template.
-       prompt_history is an explicit list of verbatim prompts. Each
-       next_steps entry becomes a linked SQL record in the same
-       transaction. An empty next_steps list means no follow-up.
+       Each next_steps entry becomes a linked SQL record in the same
+       transaction as the report.
+
+   Tool limits
+       request_id      1..64 letters, digits, underscores or hyphens
+       title           1..200 characters
+       body            1..32768 characters
+       prompt_history  1..32 verbatim prompts, 1..8192 characters each
+       next_steps      0..32 strings, 1..2000 characters each
+
+       Supply both lists. Include at least one prompt. Use [] for
+       next_steps when there is no follow-up. The whole request must
+       also fit the HTTP byte limit below.
 
        Reports are immutable. Repeating the same request_id and content
        returns the same receipt; changed content under that id refuses.
