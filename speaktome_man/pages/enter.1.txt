@@ -23,9 +23,14 @@ DESCRIPTION
        is fetched from a running Nodus canvas. The manual map is this
        manual: its sections and pages are places, and its references
        are edges.
-       The reports map is a page of your SQL guestbook summaries, with
-       categories and reports as places. next_offset names another page;
-       leave before entering that page. Examine reads the full report.
+       The reports map shows a page of SQL guestbook summaries, with
+       categories and reports as places. By default, scope=mine lists
+       your reports. Use scope=shared for reports shared in your group
+       spaces or scope=public for reports signed off for publication.
+       Administrators can use scope=all to list every report.
+       next_offset names another page. Leave before entering that page.
+       Examine reads the full report.
+
        The orientation map is every markdown file of the core in causal
        order, entered at your saved place; see orientation(5).
        The decisions map is your account's decision graph, entered at
@@ -47,7 +52,9 @@ IN A STORY
        "You step onto the road."
 
 NEEDS
-       The dev_ui capability and a signed-in account.
+       All maps require a signed-in account and the dev_ui capability.
+       The orientation map also requires core_git. On the reports map,
+       scope=all requires an administrator account.
 
 ANSWER
        session_id       The cursor's id.
