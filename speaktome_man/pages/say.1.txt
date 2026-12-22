@@ -20,6 +20,14 @@ DESCRIPTION
        the message to the handle with a fresh idempotency key. A handle
        lasts 60 seconds and is refused over plain HTTP.
 
+       If say times out, check the conversation before sending again.
+       Each call uses a new key. If the first send succeeded, calling
+       say again can deliver a second copy.
+
+       REST clients can retry the same send with the original
+       idempotency key and identical content. Use a new key for each
+       new message, even if the text is the same.
+
        A message may state its type and name the thing it is about. The
        type is one of note, status, question, handoff, approval_request
        and answer. The subject is a kind (lease, job, ticket, file or
