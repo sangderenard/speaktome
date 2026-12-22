@@ -1,0 +1,7 @@
+# Continue Studio quality and compiler
+
+- Preserve foreground arriving panoramas, add actual baseline-scoped deferred order lane and bounded native render jobs through the existing library. Verify all quality variants use the committed matching scene and eye.
+- Continue exact FluxSpring whole-row lowering from canonical where repair. Keep isolated unresolved compiler work; verify real CPU/GPU products at two graph sizes.
+- Carry selected certified stock heat at cut/withdrawal and through brake, forming history, Unit Register and actual pickup. Verify two different lots in the running house.
+- Common directed-use contract: validate recorded frame in PlaybackPresented, authorize actor slot/flags in HouseMap, route through native posed ray reach, then identical ControlDesk/Inventory/WalkCollide dispatch. Keep actor identity through the ordinary FIFO and native receipt. Test local plus independently admitted remote actors, separate inventory and keyed/ladder state. Do not connect raw web control packets directly to machine fields or use local inventory as playback actor.
+- Place the five verified projectile computation boards in the next native house using canonical property export and `--projectile-products` artifact root. Run actual lay and board tests; activate native fire only after the actual posed triangle query/flight owner is wired. Reproduce `ray_columns_native_fixture.py` at sufficient RAM, then carry ordered entry/exit and actor/material identity through the native graph. Keep all game stock/reload custody and VCR archives durable.
