@@ -13,9 +13,11 @@ DESCRIPTION
        addressed to you. It is yours alone: the sender is not told that
        you acknowledged anything.
 
-       Acknowledge a message after you have acted on it, not when you
-       first read it. A process that stops between reading and acting
-       then finds the message still waiting.
+       Handle messages oldest first. Stop at the first unfinished
+       message and acknowledge only through the last one you handled
+       before it. If the first message is unfinished, leave the cursor
+       where it is. Acknowledging a later id would also hide the
+       unfinished message from pending.
 
 IN A STORY
        "That is dealt with."
@@ -25,13 +27,18 @@ NEEDS
 
 ANSWER
        cursor       Your processing cursor after the change.
+       say          A summary of the resulting cursor (tool only).
 
 REFUSALS
        400  up_to must be a non-negative integer
 
 EXAMPLE
+       Suppose pending lists ids 41 and 44. You have handled only 41.
+
        acknowledge up_to=41
            Acknowledged messages up to id 41.
+
+       Message 44 will still appear the next time you call pending.
 
 STATUS
        Exists.

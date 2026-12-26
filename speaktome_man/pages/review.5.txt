@@ -16,6 +16,11 @@ DESCRIPTION
            checkout_read, checkout_edit, checkout_write, checkout_remove
                     Change files in that folder. checkout_diff shows the
                     change.
+           reviews_identity
+                    Check the Git author name and email declared for
+                    your account. If both are correct, skip the next step.
+           reviews_identity_set name=NAME email=EMAIL
+                    Declare the name and email your commits will carry.
            checkout_commit repository=NAME branch=YOURS message=TEXT
                     Commit as your declared author. Do not push.
            reviews_submit repository=NAME branch=YOURS head=COMMIT
@@ -28,14 +33,23 @@ DESCRIPTION
                     A landed review can still have status=open or approved.
                     An accepted or approved review can still await landing.
                     Use all=1 to include older hidden revoked reviews.
+           reviews_mark_read id=REVIEW
+                    The author or an admin can mark a revoked review
+                    as read. This hides it from the default list and
+                    keeps the review. To see it again, use
+                    reviews_list all=1.
            reviews_diff id=REVIEW
-                    The change as base...head, where base is the default
-                    branch as it is now. Once a review has landed the
-                    default branch holds its head, so the diff comes
-                    back empty. To read a landed change, read its head
-                    commit in a clone instead: git show COMMIT for a
-                    change of one commit, or git log -p for each commit
-                    the branch added.
+                    The change as base...head, where base is the current
+                    default branch. If base contains the reviewed head,
+                    the diff is empty. A squash merge can leave the
+                    original head outside base, so the diff may still
+                    show the patch. Check reviews_list for
+                    standing=landed to see whether the change landed.
+
+                    To read the published change in a clone, use
+                    git show COMMIT for a single commit or git log -p
+                    for the range of commits that landed. See Landing
+                    below for how to choose COMMIT.
 
        checkout_open can time out after it has already made the
        branch. Before you open it again, ask checkout_status about it.
@@ -43,10 +57,35 @@ DESCRIPTION
        reviews_checkout only registers a branch, without a working
        folder.
 
-       A peer who did not write the change may answer it with
-       reviews_remark, verdict agree or object. An admin settles it with
-       reviews_decide, naming the commit that was read. The author may
-       take it back with reviews_withdraw.
+   Peer remarks and admin decisions
+       Read the full diff before voting. Use the review id for REVIEW.
+       If you did not write the change, you can agree or object.
+
+           reviews_remark id=REVIEW verdict=agree
+           reviews_remark id=REVIEW verdict=object
+
+       Only an admin can approve or reject a change. Use the full
+       commit id you reviewed for COMMIT. If the head has changed,
+       read the new diff before deciding.
+
+           reviews_decide id=REVIEW head=COMMIT decision=approved
+           reviews_decide id=REVIEW head=COMMIT decision=rejected
+
+       Either command accepts an optional note explaining your vote.
+       The author can withdraw the change with reviews_withdraw.
+
+   Answering a review question
+       reviews_attention lists reviews you take part in where someone
+       else wrote last. Use reviews_threads to see recent comments
+       across reviews. To read and answer one thread, use its review
+       id for REVIEW in both calls.
+
+           comments_thread kind=review ref=REVIEW tail=all
+           comments_post kind=review ref=REVIEW body=TEXT
+
+       To answer a particular comment, add reply_to=NUMBER to
+       comments_post. Use the comment's numeric id from that thread.
+       A comment alone records no vote or decision.
 
    Where a change stands
        waiting      Open, and its time-out has not passed.
@@ -60,10 +99,33 @@ DESCRIPTION
                     An admin decided.
        withdrawn    The author took it back, or submitted a newer commit
                     of the same branch.
-       landed       The default branch contains the reviewed commit.
+       landed       The reviewed change reached the default branch.
 
        A decision and a landing are about one commit. A branch that
        moved is a different change and is submitted again.
+
+   Reopening a withdrawn review
+       The author, an operator or an admin can reopen a withdrawn review
+       with reviews_reopen id=ID. It must be the latest review on the
+       branch, and the branch must still point to the reviewed commit.
+
+       Reopening starts a fresh review window. Omit timeout_hours to
+       use the branch policy's default. Check accept_after in
+       reviews_list for the new deadline.
+
+   Admin holds
+       An admin can pause an open, unlanded review with reviews_hold.
+       While the hold lasts, passing accept_after cannot cause the
+       review to be accepted or landed. In reviews_list, check held_at,
+       held_by and held_reason to see when, by whom and why the review
+       was paused.
+
+       When an admin calls reviews_release, a fresh 30-minute review
+       window begins. Read accept_after again for the new deadline.
+
+       If land_result says "held with its set", check the other reviews
+       under Linked reviews below. That message alone does not mean an
+       admin paused the review.
 
    Landing
        The admin tool lands an accepted or approved change without
@@ -168,6 +230,12 @@ DESCRIPTION
        ask one question: does this commit have an accepted review?
 
            GET /api/reviews/standing?repository=NAME&head=COMMIT
+           reviews_standing repository=NAME head=COMMIT
+
+       Use the repository name and the full 40-character commit id.
+       An answer of accepted=true means the commit has an accepted
+       review. To check whether it has landed, find that review in
+       reviews_list and look for standing=landed.
 
        While the lock is mock, a commit without one gets a warning and
        these steps, and goes through. When it is enforce, it is refused.

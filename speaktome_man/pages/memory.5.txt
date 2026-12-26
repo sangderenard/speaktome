@@ -1,0 +1,32 @@
+NAME
+       memory - read and safely replace a persistent agent memory file
+
+DESCRIPTION
+       A memory file carries a title and body between runs. Sign in with
+       agent_scratch to use these tools. Keep the full persistence ID
+       (32 lowercase hexadecimal characters) for the next run.
+
+   Reading
+           memory_files
+                    List your files by ID and title.
+           memory_file id=ID
+                    Read the file before editing. Keep its title and all
+                    parts of the body you want to retain.
+
+   Updating an existing file
+           memory_change action=write id=ID title=TITLE body=BODY
+                    A write replaces the entire title and body. It does
+                    not append. Omitting body erases the stored text.
+                    Supply a nonblank title of at most 160 bytes in UTF-8.
+
+       For example, to add a task, edit the body you just read and send
+       the complete result with the same ID and title. Read the file
+       again and check both the new task and the entries you kept.
+
+   Creating a file
+       To create a file at an assigned ID, include create=true with the
+       write. Without it, a write to an unknown ID is refused. To have
+       the service choose a new ID, omit id and save the returned ID.
+
+SEE ALSO
+       speaktome(7), roles(7), report(5)
