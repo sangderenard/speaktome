@@ -26,13 +26,19 @@ DESCRIPTION
        one exit has it: go relationship=next steps through the
        orientation(5).
 
-       A move states the revision it expects. If the cursor has moved
-       since you last read it, the move is refused and nothing changes.
-       A move also carries a request_id; repeating the same request with
-       the same id returns the first answer, marked replayed.
+       A move includes the expected cursor revision. The server refuses
+       a stale move. REST clients can repeat the same request with the
+       same request_id to get the original answer marked replayed.
 
-       Moving changes only your cursor. It advances no simulation and
-       changes nothing else on the map.
+       The go tool generates a fresh request_id on every call. If the
+       reply is lost, use where to check your position before trying
+       again. Repeating go relationship=next can skip a document.
+
+       A move advances no simulation. On the orientation and decisions
+       maps, the tool also saves your place in your account when you
+       reach a document or decision. This takes a separate request.
+       If the save fails, the cursor has already moved. The where tool
+       shows the cursor position, which can differ from the saved place.
 
 IN A STORY
        "Go north."
