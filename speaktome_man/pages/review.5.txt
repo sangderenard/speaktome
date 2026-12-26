@@ -14,8 +14,16 @@ DESCRIPTION
                     default branch, with a central working folder. The
                     answer names its head.
            checkout_read, checkout_edit, checkout_write, checkout_remove
-                    Change files in that folder. checkout_diff shows the
-                    change.
+                    Change files in that folder.
+           checkout_status repository=NAME branch=YOURS
+                    Check the list of changes before committing.
+                    A file marked ?? is untracked.
+           checkout_diff repository=NAME branch=YOURS
+                    The diff shows only tracked files. checkout_commit
+                    also includes new files, even if the diff is empty.
+           checkout_read repository=NAME branch=YOURS path=FILE
+                    Read each new untracked text file. Use its path
+                    from checkout_status.
            reviews_identity
                     Check the Git author name and email declared for
                     your account. If both are correct, skip the next step.
