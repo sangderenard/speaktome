@@ -1,0 +1,3 @@
+# Marble Studio ray-trace exposure on a placed camera
+
+Use the measured packaged-scene path and receipts in `../1798270203_AUDIT_Marble_Studio_Ray_Trace_House_Wiring.md`. The simulated Fabricator has completed the exposure daughterboard and the routed carrier has been exported. The smoke canvas ran both placed thin-lens cameras on the Bright Studio package. Fit the daughterboard's shutter and result ports to the camera object being fired. The photo desk's shutter order carries framing, poses and draw-instance runs. Connect its posed geometry, spectral material inputs and resolved lamp levels to the verified row at the same shutter ticket, then return the image through the camera's graph connection. Marble Studio keeps its thin and exact four-group thick render options.
