@@ -69,3 +69,7 @@ The Nodus test lane still has a separate image-quality issue. Its 112 × 112 ass
 > this is not convincingly working can you try to make a decent test image
 
 > what resolution and for how long are you running it? can you try to bake something more impressive
+
+The Marble Studio GPU worker took 6.766 seconds to prepare and 150.765 seconds to render the 1024 × 1024 exposure outside the live house. The 1024 × 610 image is a display crop of that exposure. The 32 × 32 Nodus check ran separately.
+
+See the Turing bake record at `4d7c68d0`, `docs/hazards/20261226T081747Z_house-camera-bake.md`.
