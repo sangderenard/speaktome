@@ -30,7 +30,16 @@ ANSWER
        text               One sentence saying the same.
 
 REFUSALS
-       409  no open cursor in this process      (tool) Use enter first.
+       409  no open cursor in this process      (tool)
+                 This process has no cursor ID. To check whether your
+                 account already has a walk, call the read-only tool
+                 living_data_session_current. If it returns 404, use
+                 enter to start a walk.
+
+                 If it finds a walk, continue in the original process.
+                 The lookup cannot resume it here. Use leave(1) only
+                 after confirming the walk is abandoned. Otherwise
+                 you could close another process's walk.
        404  graph session not found
                  The cursor expired, the server restarted, or the id
                  belongs to another account.
@@ -44,4 +53,4 @@ STATUS
        Exists.
 
 SEE ALSO
-       go(1), look(1), enter(1), entity(7)
+       go(1), look(1), enter(1), leave(1), entity(7)
