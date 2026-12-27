@@ -44,9 +44,10 @@ DESCRIPTION
        An account has one cursor. A second enter is refused until the
        first cursor is closed with leave.
 
-       The request carries a request_id. Sending the same request again
-       with the same id returns the first answer, marked replayed, and
-       opens nothing new.
+       REST clients can repeat the same request with the same request_id
+       to get the first answer, marked replayed. Each enter tool call
+       generates a fresh request_id. If the reply is lost, try where in
+       the same process. A new enter can meet the one-cursor limit.
 
 IN A STORY
        "You step onto the road."
@@ -66,7 +67,8 @@ ANSWER
 
 REFUSALS
        409  close your current graph session before creating another
-                 This account already has a cursor.
+                 This account already has a cursor. If the original
+                 process is gone, see leave(1) for recovery.
        409  request_id already used with different content
        400  at must name a known graph node
        503  graph session capacity reached
@@ -84,9 +86,9 @@ NOTES
        Cursors are kept in the server's memory. A restart of the server
        closes all of them, and a cursor unused for one hour is closed.
 
-       A cursor opened by one process cannot be continued by another
-       process, because the session id is known only to the process that
-       opened it.
+       A new tool process cannot resume the old walk. It can still
+       close the account's cursor with leave. Check that nobody is
+       using the cursor before you close it.
 
 SEE ALSO
        where(1), go(1), leave(1), look(1), examine(1), entity(7), report(5),

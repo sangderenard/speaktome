@@ -3,7 +3,8 @@ NAME
 
 SYNOPSIS
        Tool:   leave
-       REST:   POST /api/living-data/sessions/{id}/close
+       REST:   GET  /api/living-data/sessions/current
+               POST /api/living-data/sessions/{id}/close
                     {expected_revision}
 
 DESCRIPTION
@@ -14,6 +15,11 @@ DESCRIPTION
        The close states the revision it expects, as a move does. The tool
        reads the current revision first.
 
+       If the tool has no local cursor ID, leave looks up the current
+       cursor for your account and closes it. This can end a walk in
+       another process. Check that the walk is abandoned before using
+       leave to recover after a process exits. You can then enter again.
+
 IN A STORY
        "You leave."
 
@@ -23,11 +29,14 @@ NEEDS
 ANSWER
        closed         True.
        session_id     The id of the cursor that was closed.
+       recovered      True if the tool looked up the account's cursor
+                      because it had no local ID, false otherwise.
 
 REFUSALS
        409  stale revision; read the current graph session
+                 A move may have changed the revision before close.
+                 Check for an active walk before trying again.
        404  graph session not found
-       409  no open cursor in this process      (tool)
 
 EXAMPLE
        leave
