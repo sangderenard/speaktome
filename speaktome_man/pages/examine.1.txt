@@ -57,8 +57,9 @@ IN A STORY
 
 NEEDS
        A signed-in account for reports; dev_ui for graph inspection.
-       The tool also needs
-       an open cursor unless a report id is given.
+       To examine a place, use the process that entered the map.
+       Even with at=IDENTITY, the tool needs that process's cursor.
+       Only examine report=ID works without a cursor.
 
 ANSWER
        object       The exact registered record of the object.
@@ -76,7 +77,15 @@ REFUSALS
        413  analytic object response exceeds 2 MiB
        429  command receipt capacity reached; close and reattach world
                  A world keeps 32 command receipts.
-       409  no open cursor in this process      (tool) Use enter first.
+       409  no open cursor in this process      (tool)
+                 This process has no cursor ID. Check for an account
+                 walk with living_data_session_current. If it returns
+                 404, use enter(1) to start a walk.
+
+                 If a walk exists, use the original process to examine
+                 the place. The lookup cannot resume the walk here.
+                 Use leave(1) only if you have confirmed that nobody
+                 is using the old walk.
 
 EXAMPLE
        enter map=manual at=manual:speaktome/1/go
@@ -87,4 +96,5 @@ STATUS
        Exists.
 
 SEE ALSO
-       look(1), show(1), enter(1), man(1), narrator(7), report(5)
+       look(1), show(1), enter(1), where(1), leave(1), man(1),
+       narrator(7), report(5)
