@@ -49,8 +49,13 @@ DESCRIPTION
        of the prepared scene checks that it arrived whole; it grants
        nothing.
 
-       The request carries a request_id. Repeating it with the same
-       content returns the first receipt, marked replayed.
+       REST clients can repeat a POST with the same request_id and
+       identical content to get the original receipt marked replayed.
+
+       The show tool generates a fresh request_id for each new picture.
+       If the reply is lost, repeating the same options can start a
+       second photo job. If you have the picture_id, use show picture=ID
+       without settings or photo options to read the existing receipt.
 
 IN A STORY
        "Paint me the scene."
