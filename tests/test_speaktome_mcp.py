@@ -359,6 +359,15 @@ def test_explicit_leave_recovers_after_mcp_process_loss(env):
     first = Server(make_rest(base, secret))
     replacement = Server(make_rest(base, secret))
     assert call(first, "enter")[1] is False
+    before = len(fake.log)
+    refused, error = call(replacement, "where")
+    assert error and refused["status"] == 409
+    assert refused["error"].startswith("no open cursor in this process")
+    for field in ("error", "say"):
+        assert "living_data_session_current" in refused[field]
+        assert "On 404, use enter" in refused[field]
+        assert "original process" in refused[field]
+    assert len(fake.log) == before
     assert call(replacement, "enter")[0]["status"] == 409
     fake.bump_on_close = True
     failed, error = call(replacement, "leave")

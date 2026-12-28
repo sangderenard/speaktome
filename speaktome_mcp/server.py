@@ -156,8 +156,10 @@ class Tools:
 
     def _need_cursor(self) -> str:
         if not self.cursor_id:
-            raise ToolFail("no open cursor in this process; call enter first", 409,
-                           "You have no open cursor here; use enter first.")
+            recovery = ("Check living_data_session_current first. On 404, use enter to start a walk. "
+                        "If a walk exists, continue in the original process.")
+            raise ToolFail("no open cursor in this process. " + recovery, 409,
+                           "You have no open cursor here. " + recovery)
         return self.cursor_id
 
     @staticmethod
