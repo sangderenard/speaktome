@@ -15,8 +15,10 @@ SYNOPSIS
                     {map, at, layer?, request_id}
 
 DESCRIPTION
-       Places you on a map as a cursor standing at one node. Until you
-       enter you are nowhere, and look, where, go and leave are refused.
+       Places your cursor at one node on a map. The look, where and go
+       tools need a cursor in this process. Even without one, leave
+       can close your account's walk in another process. Check that
+       nobody is using the walk before closing it. See leave(1).
 
        The tool enters one of five maps at the node you name, or at the
        map's default starting place. The system map, which is the default,
