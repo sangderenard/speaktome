@@ -51,6 +51,16 @@ ANSWER
        revision one higher.
 
 REFUSALS
+       409  no open cursor in this process      (tool)
+                 No move was sent. Check your account with the
+                 read-only tool living_data_session_current. If it
+                 returns 404, use enter to start a walk.
+
+                 If a walk exists, continue in the original process.
+                 The lookup cannot resume it here. Use leave(1) only
+                 if you have confirmed that the walk is abandoned.
+
+                 Run where before choosing an exit number again.
        409  stale revision; read the current graph session
                  Use where, then try again.
        409  no such declared graph exit
