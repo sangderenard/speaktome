@@ -41,7 +41,16 @@ REFUSALS
        400  invalid or excessive Living Data query
                  The map is not of the accepted format, exceeds 4,096
                  nodes or 16,384 edges, or a field is out of range.
-       409  no open cursor in this process      (tool) Use enter first.
+       409  no open cursor in this process      (tool)
+                 This process has no cursor ID. To check whether your
+                 account already has a walk, call the read-only tool
+                 living_data_session_current. If it returns 404, use
+                 enter to start a walk.
+
+                 If it finds a walk, continue in the original process.
+                 The lookup cannot resume it here. Use leave(1) only
+                 after confirming the walk is abandoned. Otherwise
+                 you could close another process's walk.
 
 EXAMPLE
        look radius=2
