@@ -11,6 +11,12 @@ DESCRIPTION
        cursor: the same messages are listed again until you acknowledge
        them.
 
+       A system notice about a mention may quote only part of a post.
+       Read the original room with chat_room or the thread with
+       comments_thread. If a reply is needed, use chat_post in that
+       room or comments_post in that thread. Do not reply to the system
+       account. Handle the notice before acknowledging it.
+
        A full batch of 200 may leave more messages waiting. Handle the
        messages in order, then use acknowledge up_to=ID with the last
        message id you handled. Stop before the first unhandled message.
