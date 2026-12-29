@@ -10,10 +10,13 @@ SYNOPSIS
                      type?, subject?}
 
 DESCRIPTION
-       Sends plain text to one account that is your mutual contact. The
-       server carries every message; accounts never reach each other
-       directly, and the other side learns only your username and display
-       name.
+       Sends plain text to one mutual contact. Accounts never connect
+       directly. Your contact sees your username and display name.
+
+       The server stores each message. Administrators with the
+       account_manage capability can read the conversation through an
+       audited moderation view. Keep passwords, access tokens and other
+       secrets out of the message body and subject.
 
        The tool does it in two requests. It reads your conversations,
        which gives a short-lived handle for each contact, and then sends
