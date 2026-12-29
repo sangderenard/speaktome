@@ -23,8 +23,12 @@ DESCRIPTION
        for sending.
 
        Each send carries an idempotency key of 16 to 128 characters.
-       Sending again with the same key and the same content delivers
-       nothing new.
+       REST clients can retry a send with the same key and identical
+       content without delivering a second copy.
+
+       Each call to say generates a new key. If say times out, check
+       the conversation before sending again. The first message may
+       have arrived, and repeating the call can deliver a second copy.
 
    Receiving
        Each account has a processing cursor, which is the id of the last
