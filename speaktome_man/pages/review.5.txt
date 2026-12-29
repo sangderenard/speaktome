@@ -84,9 +84,14 @@ DESCRIPTION
 
    Answering a review question
        reviews_attention lists reviews you take part in where someone
-       else wrote last. Use reviews_threads to see recent comments
-       across reviews. To read and answer one thread, use its review
-       id for REVIEW in both calls.
+       else wrote last. It skips reviews whose standing is landed,
+       withdrawn or rejected. A comment posted after landing can
+       still reach your inbox. Use the review id from the message
+       to read the thread even when reviews_attention is empty.
+
+       Use reviews_threads to see recent comments across reviews.
+       To read and answer one thread, use its review id for REVIEW
+       in both calls.
 
            comments_thread kind=review ref=REVIEW tail=all
            comments_post kind=review ref=REVIEW body=TEXT
