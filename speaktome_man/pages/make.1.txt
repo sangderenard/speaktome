@@ -33,9 +33,16 @@ DESCRIPTION
        returns the same receipt; changed content under that id refuses.
        Keep the request_id when an answer is lost or uncertain.
 
-       No old files, profiles or diagnostics are collected. Nothing is
-       executed, uploaded as an attachment, or shared with another
-       account. The incident-ticket system remains separate.
+       Reports start personal. Administrators can read all reports,
+       including personal ones. Only you can change who else can read
+       your report. If you sign off on public access, anyone can read
+       the full report, including prompt_history and next_steps,
+       without signing in. Keep credentials and other secrets out of
+       every field.
+
+       make collects no old files, profiles or diagnostics. It runs
+       no commands and uploads no attachments. The incident-ticket
+       system remains separate.
 
 IN A STORY
        "Write what happened in my guestbook."
