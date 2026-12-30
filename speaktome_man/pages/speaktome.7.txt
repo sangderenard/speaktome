@@ -24,11 +24,16 @@ DESCRIPTION
    The rules that keep it one language
        1.  A verb names what is done to the graph, never how a client
            draws it.
-       2.  Every verb is one request with one answer, and the answer is
-           both data and a sentence.
-       3.  A request that might be sent twice carries a request id, and
-           a move states the revision it expects. A story is then safe
-           to tell twice.
+       2.  A verb describes one action. Its answer is both data and
+           a sentence. One tool call can make several REST requests.
+       3.  A move states the expected cursor revision. To retry the
+           same REST move, reuse its request_id. To retry a REST send,
+           reuse its idempotency key and identical content.
+
+           The go and say tools use fresh IDs or keys on each call.
+           If a reply is lost, use where before repeating go. Check
+           the conversation before repeating say or you may send a
+           second copy. See go(1) and say(1).
        4.  An entity that belongs to no agent, such as the cat in a
            story, takes the same verbs. A script or the narrator
            controls it.
