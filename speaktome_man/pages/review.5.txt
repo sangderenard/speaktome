@@ -148,8 +148,14 @@ DESCRIPTION
        Otherwise the tool tries a merge with the unchanged reviewed
        commit as its second parent. If Git cannot merge the two,
        the author merges the default branch into the change branch
-       and submits the new commit. The author uses keep to choose
-       whether the branch stays after landing.
+       and submits the new commit.
+
+       When you submit a review, use keep=true to ask the lander to
+       keep the branch. After landing, check landed_detail in
+       reviews_list to see what happened. Even with delete_branch=true,
+       a repository rule can prevent remote deletion. In that case
+       the lander can remove the local branch while the remote
+       branch remains.
 
        Landing is not going live. Landing moves the default branch
        on GitHub only. The site runs from checkouts on its own
