@@ -74,7 +74,8 @@ def test_tool_rules():
                  "/api/account/preview", "/api/account/recover", "/api/account/keep", "/api/admin/", "/api/lifecycle",
                  "/api/account/admin/", "/api/spectate", "/api/share", "/api/clientlog", "/api/ready",
                  "/api/loading_", "/api/client_rays/", "/api/link/ticket/")
-    no_exact = ("/api/state", "/api/action", "/api/action/batch", "/api/new", "/api/catalog", "/api/profile",
+    no_exact = ("/api/play/identity", "/api/play/link",
+                "/api/state", "/api/action", "/api/action/batch", "/api/new", "/api/catalog", "/api/profile",
                 "/api/invitations/redeem")                     # a sign-up with a password, as /api/account/signup
     for e in ENDPOINTS:
         path = e["path"]
@@ -136,7 +137,7 @@ def _sources():
         return None
     texts = [base.read_text(encoding="utf-8", errors="replace")]
     for delegate in ("branch_review.py", "file_index.py", "relay.py", "core_git.py", "mail.py", "fortune.py",
-                     "guest_review.py", "remote_connections.py", "connection_shares.py"):       # route functions the server hands whole paths to
+                     "play_identity.py", "play_link.py", "guest_review.py", "remote_connections.py", "connection_shares.py"):
         module = base.with_name(delegate)
         if module.is_file():
             texts.append(module.read_text(encoding="utf-8", errors="replace"))
