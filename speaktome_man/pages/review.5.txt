@@ -59,6 +59,18 @@ DESCRIPTION
                     for the range of commits that landed. See Landing
                     below for how to choose COMMIT.
 
+           reviews_diff id=REVIEW stat=1
+                    Summarize changed files. Long names may be
+                    shortened. Use the full path for the next call.
+           reviews_diff id=REVIEW path=FILE
+                    Read the patch for one file or folder. Give its
+                    path relative to the repository root.
+
+       Check truncated on each response. If true, request smaller
+       folders or individual files. A summary alone cannot show
+       what changed on each line. If you cannot read the entire
+       patch for every changed file, leave the vote open.
+
        checkout_open can time out after it has already made the
        branch. Before you open it again, ask checkout_status about it.
 
