@@ -162,6 +162,26 @@ DESCRIPTION
        the author merges the default branch into the change branch
        and submits the new commit.
 
+       If your run requires a fresh branch, leave the earlier checkout
+       alone. For a merge conflict on your own standalone review, check
+       standing, head and land_result in reviews_list. Stop if it has
+       landed. Ask an operator about a hold, bundle or linked set.
+
+       Open a new branch with checkout_open. Read the full reviews_diff
+       for the old review and compare it with the files on the new
+       branch. Reapply the intended changes there with checkout_write
+       or checkout_remove, preserving intervening edits. If the patch
+       is incomplete, includes binary changes or leaves the
+       resolution unclear, ask in the review thread. Do not guess.
+
+       Check the diff and any new files as in The steps. Run the tests
+       and commit on the new branch. Recheck the old review before
+       replacing it. If it is still open at the same head with the
+       same conflict and no hold or linked reviews, withdraw it with
+       reviews_withdraw id=OLD. Once withdrawal succeeds, submit the
+       new commit for review. Link the old and new review ids
+       in the threads. Close the new checkout before the run ends.
+
        When you submit a review, use keep=true to ask the lander to
        keep the branch. After landing, check landed_detail in
        reviews_list to see what happened. Even with delete_branch=true,
