@@ -1,0 +1,39 @@
+# House retrofit against the Holodeck level
+
+December 31, 2026. The retrofit uses the existing full House property exporter, Turing package target and Nodus house builder. The outer workspace and Nodus checkouts had local work and predated the Holodeck integration. The candidate uses separate `codex/house-level-retrofit` worktrees under `F:/scratch/house-level-retrofit`, based on coordination revision `525e5260`, Nodus `d0460d01` and Turing `728d4831b`.
+
+## Cables and power
+
+The Player Camera's status and frame orders now have fitted LC paths. The frame timing card reaches Phong through its fitted IDC ribbon, and the projector's DVI leads name their seated ends. Turing checks cable and plug records against the queues it lays. The Camera and Geometry Filter now take House power from their fitted strip outlets through their own rear switches. The new compute latches also use the fitted outlets, and both HDR monitor boards share the chassis switch. Some separate raster control and VCR links still lack fitted harness paths.
+
+## Fabricator and inspection
+
+The compute rack uses completed House Fabricator workpieces. An initial rack authoring audit at `F:/scratch/house-level-retrofit/artifacts/compute-rack-inspection.json` found 29 soldered board placements on 12 assemblies and zero findings under the initial inspection. The full export exposed that the existing drop-in stack card passed that old check with an empty PCB record. The retrofit now reports that gap and keeps those assemblies red. The package retains the actual PCB revision, soldered parts and separate assembly inspection status. The Phong timing card completed a separate Fabricator job with ten soldered components and revision `2b80bec912c145407cd350ebb85ed3152d79a33e1ead1a615ca281e9a8de7a32`. The wider Phong assembly remains red. It needs a real stack circuit, powered BIOS and native bindings for the network and REST chips. The legacy compute programs need a board-by-board check of which fitted BIOS and timing chips actually execute. The Video Mixer's legacy switch table still needs its native mains binding.
+
+The addressed Fabricator assembler mounted four finished workpieces for its network, controller, timing and stack boards. The individual jobs soldered 18, 17, 16 and 12 references respectively. The machine passed the authored assembly inspection with eight rendered PCB-bound controls, two fitted IBM sockets and the existing ribbon endpoints. The installed Go To House already uses the addressed assembler and the mounted filament printer. The matching retrofit export selects that existing option. Exact parity between the assembler's declared chips and its live rows is a separate check.
+
+The full addressed export succeeded. Its receipt records 33 soldered board placements, four in the passing assembler and 29 in 12 faulted assemblies. Its 178-route cable bake retained 7,519 links and reported incomplete convergence with a 2.57 mm maximum overlap. Turing's render cable lowerer verified the manifest's fitted LC transmitters, queues and IDC ribbon. The offline assembler close-up at `F:/scratch/house-level-retrofit/artifacts/house-assembler-controls.png` uses the standard House ink-contrast pass and Marble Studio Phong.
+
+## Close-up controls
+
+The House reuses the native V work view, control desk, face camera and album. The photo queue takes the authored rack elevations and working standalone faces. The Bright Studio rack has its own elevation. The Phong board reports SHADER, LAYERS and FEED LANE selector state through the existing photo patch route. Other House controls show their last captured state. The work view and studio shutters have their own request and receipt ports on the same Phong worker, including with the separate Spectral exposure feature installed.
+
+The native builder compiled and prepared the 211 plugins named by the initial House lay. The work view, sheet-motion controls and Phong raster native tests passed. The standalone Phong reference frames under the scratch `artifacts` directory came from the installed Go To House scene at the new framing poses. They establish that the faces are readable. The addressed package compiled through the canonical Turing target. The candidate artifacts directory contains the offline assembler close-up and the full Fabricator workpiece receipt in `verification/`.
+
+The first native lay checkpointed through `walk` and stopped in `offices`. The installed House already owned the Programmer's fixed contract port. The existing `NODUS_TRANSIENT_CONTRACT_PORTS=1` setting lets the static builder load that contract on a temporary listener while keeping the saved port unchanged. The candidate runtime shifts its own listeners. Review also found that the native head advertised the wired photo input even for the House's A/V antenna. The A/V head now uses Work View's existing aimed-use input through the antenna, and the directly connected wired hand still uses its photo-control port. Nodus revision `a0541aeb` records the change.
+
+The next lay exposed a Spectral MIS contact addressed to the camera housing instead of its laid head board. Revision `0df463e6` routes MIS to the head that owns the shutter. The House exposure worker requires authored boundary data for MANIFOLD NEE, so the House keeps that sampling mode unavailable. The third lay finished all stages and saved the Host and native device canvases under `studio-game/artifacts/house-retrofit`. The installed `Play.ps1` now accounts for the running host's port shift when it checks the graph listener.
+
+The installed Meowdoku publisher registered the isolated candidate under `House retrofit` and confirmed the same 112 canvases as its local graph. The normal Play launcher attached the native SDL peer. The original House continued serving its 112 canvases on its own link. The candidate's native rack album wrote `photos/lab_fabricator_rack.fabricator_rack.front.png` at 2031 by 8192 pixels. Its embedded control map has 49 regions, including all eight addressed assembler controls.
+
+The remaining 12 compute assemblies share the same incomplete stack-card fixture as Holodeck. The existing assembler lays a real IBM ring, and the compute rack lacks that native path and the power and signal bindings to drive its real consumers. The remaining Camera-to-GPU auxiliary links and Camera-to-Phong bake view lack fitted endpoints. The recorder's DVI cable is drawn to the Phong chassis while its native pixel stream originates on a GPU worker. Aligning those endpoints requires a fitted transmitter or a real GPU-to-Phong feed.
+
+The signed-in Meowdoku session can arm and release a distinct `House retrofit` graph lease. That check succeeded while Meowdoku still showed the existing House, so the candidate does not need the existing House link or a receiver restart.
+
+The first complete cable solve reached property export, which stopped because the camera router carried the printer router's role. The camera antenna keeps its own camera Wi-Fi role, and the rack test covers the corrected role. The rerun keeps completed coupled cable paths in the existing bake directory using the exact solve inputs. The cache test checked bit-for-bit centreline reuse and fresh solves when the inputs change. The House bake retained 176 paths. It reported that convergence was incomplete, with a 2.57 mm maximum overlap between cables. The next export reached the Blueprint catalogue, which now records incomplete PCB declarations as unavailable instead of trying to produce a drawing from them.
+
+## Prompt History
+
+> i want you to work on retrofitting the house layer/level up to date with the standards of the holodeck level re: cables, fabricator machined machines that pass inspection, controls and controls up close imaging, use subagents, work continuously without my supervision
+
+> just a heads up a red machine doesn't pass standards for fabrication
